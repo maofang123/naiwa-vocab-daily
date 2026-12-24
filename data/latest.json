@@ -1,192 +1,182 @@
 {
   "date": "2026-12-24",
-  "title": "AI 基礎建設與全球能源轉型特輯",
+  "title": "節日旅遊受阻與地緣政治緊張交織：年末全球焦點回顧",
   "source": "主題改寫練習文（非原始新聞報導）",
-  "sources": [
-    {
-      "name": "BBC News — World",
-      "title": "BBC News 國際新聞來源頻道",
-      "url": "https://www.bbc.com/news/world"
-    },
-    {
-      "name": "NPR News",
-      "title": "NPR 國際與科技新聞來源頻道",
-      "url": "https://www.npr.org/sections/news/"
-    }
-  ],
-  "factCheck": {
-    "disclaimer": "本文為托福／雅思閱讀與寫作練習改寫，不含虛構統計數字或特定新聞引述；每日自動部署後將直接附上當日 RSS 原始新聞連結供查證。",
-    "targetWordsMatched": 12,
-    "targetWordsTotal": 12,
-    "ungroundedNumbersFound": []
-  },
   "article": {
-    "headline": "Powering the AI Era: Can Cities Build Resilient Grids Fast Enough?",
-    "headlineZh": "驅動 AI 時代：城市能夠及時打造具備韌性的電網嗎？",
+    "headline": "Global Geopolitical Shifts and Severe Weather Disrupt Holiday Travel",
+    "headlineZh": "全球地緣政治轉變與惡劣天候打亂節日旅遊",
     "estimatedMinutes": 4,
     "paragraphs": [
       {
-        "en": "In recent years, generative artificial intelligence has shifted from specialized research laboratories to become a ubiquitous feature of modern offices, classrooms, and smartphones. Behind every instantaneous response, however, lies a vast network of hyperscale data centers running continuously around the clock. As technology firms race to expand computing capacity, utility operators across major regions are confronting an unprecedented surge in electricity demand that few infrastructure planners had anticipated.",
-        "zh": "近年來，生成式人工智慧已從專業研究實驗室走向普及，成為現代辦公室、教室與智慧型手機中無處不在的日常工具。然而，每一次即時回應的背後，都是龐大且全天候運轉的超大規模資料中心網路。隨著科技企業競相擴充算力，主要地區的電力公司正面臨前所未有的用電需求激增——這是幾乎沒有基礎設施規劃者預料到的局面。"
+        "en": "As the Christmas holiday approaches, severe weather systems have begun to severely complicate holiday travel across the United States. Meteorological agencies have issued widespread blizzard warnings and alerts regarding flash flooding, threatening to disrupt millions of travelers on what is projected to be the busiest travel day of the season. Thousands of flights have already faced significant delays, creating substantial logistical challenges for transportation networks nationwide.",
+        "zh": "隨著聖誕假期逼近，嚴峻的氣象系統已開始嚴重干擾全美各地的假期旅遊。氣象機構已針對大片地區發布暴風雪警報以及突發洪水警戒，恐打亂數百萬旅客的行程，而這預計是本季交通最繁忙的日子。數千個航班已面臨嚴重延誤，為全國運輸網路帶來巨大的後勤挑戰。"
       },
       {
-        "en": "To mitigate the strain on aging power grids, policymakers are pursuing two parallel strategies: accelerating renewable energy deployment and encouraging companies to improve chip and cooling efficiency. Although wind farms and solar arrays can be constructed relatively quickly, energy markets remain volatile whenever severe weather disrupts generation, storage, or long-distance transmission lines. Consequently, analysts emphasize that clean power alone cannot guarantee stability unless cities also build smarter, more resilient infrastructure capable of absorbing sudden demand spikes without triggering blackouts.",
-        "zh": "為了減輕老舊電網的負擔，決策者正同步推動兩項策略：加速部署再生能源，以及鼓勵企業提升晶片與散熱效率。儘管風力發電廠與太陽能陣列能相對快速地興建完成，但只要惡劣氣候干擾發電、儲能或長距離輸電線路，能源市場仍會陷入劇烈波動。因此，分析師強調，除非城市同時打造更智慧、更具韌性的基礎設施，使其能在不引發停電的情況下承受突發的需求高峰，否則單靠潔淨能源仍無法確保供電穩定。"
+        "en": "Meanwhile, international trade and technology sectors are experiencing delicate adjustments. The United States and China have formally agreed to extend their trade truce by an additional six months. However, ongoing policy discussions regarding potential chip restrictions continue to generate diplomatic friction, highlighting the complex economic interdependence between the two global superpowers.",
+        "zh": "同時，國際貿易與科技產業正經歷微妙的調整。美國與中國已正式同意將貿易休戰期延長六個月。然而，關於潛在晶片限制的持續政策討論仍不斷引發外交摩擦，凸顯這兩個全球超級大國之間複雜的經濟相互依存關係。"
       },
       {
-        "en": "At the same time, environmental regulators have begun to scrutinize corporate sustainability pledges far more closely than before. Several major cloud providers have announced ambitious net-zero goals, yet independent audits reveal that rising energy consumption frequently forces regional grids to keep fossil-fuel plants on standby during peak hours. In response, some municipalities are drafting stricter permitting rules that mandate local battery storage or verifiable clean-power contracts before new facilities can break ground. Such oversight aims to curb exaggerated marketing claims and ensure measurable progress.",
-        "zh": "與此同時，環保監管機構也開始比以往更嚴格地審查企業的永續承諾。數家大型雲端服務供應商宣布了雄心勃勃的淨零目標，但獨立稽核顯示，不斷攀升的能源消耗往往迫使區域電網在尖峰時段讓化石燃料電廠維持備載狀態。為此，部分地方政府正研擬更嚴格的審批規定，強制要求新設施在動工前先建置在地儲能或簽訂可供查核的潔淨電力合約。這類監管旨在遏止誇大的行銷宣稱，並確保實質進展。"
+        "en": "In the ongoing conflict involving Russia and Ukraine, recent strikes have resulted in tragic civilian casualties and infrastructural damage, casting a dark shadow over the prospects of a sustainable ceasefire. Concurrently, technological governance has drawn intense scrutiny, particularly following corporate decisions to restrict satellite internet access in conflict zones due to unauthorized operational activities.",
+        "zh": "在俄羅斯與烏克蘭的持續衝突中，近期的攻擊已造成慘重的平民傷亡與基礎設施損壞，為永續停火的前景投下濃重陰影。同時，技術治理也引發了強烈審查，特別是在企業因未經授權的營運活動而決定限制衝突地區的衛星網路存取之後。"
       },
       {
-        "en": "Ultimately, the debate over AI electricity use highlights a broader dilemma about how societies navigate rapid technological transitions. Optimists contend that artificial intelligence itself may unlock breakthroughs in grid forecasting, materials science, and industrial efficiency, helping to offset its footprint over time. Skeptics counter that efficiency gains often stimulate even greater consumption. Balancing innovation with credible climate commitments will therefore remain a pressing challenge requiring pragmatic cooperation between governments, utilities, and technology leaders.",
-        "zh": "歸根究柢，關於 AI 用電量的爭論凸顯出一個更宏觀的兩難：社會該如何應對快速的科技轉型。樂觀派主張，人工智慧本身或許能在電網預測、材料科學與工業效率領域帶來突破，長期有助於抵銷自身的環境足跡；懷疑論者則反駁，效率提升往往會進一步刺激更大的能源消耗。因此，如何在創新與可信的氣候承諾之間取得平衡，仍將是一項迫切的挑戰，需要政府、電力公司與科技領袖務實合作。"
+        "en": "Finally, the literary and journalistic worlds mourn the loss of prominent cultural figures while simultaneously evaluating deep-rooted systemic issues. From the passing of celebrated authors who defined their local landscapes to investigative reporters continuing to scrutinize historical institutional scandals, these developments underscore the enduring importance of rigorous storytelling and historical preservation in modern society.",
+        "zh": "最後，文學與新聞界在哀悼知名文化人物殞落的同時，也同步評估深層的系統性問題。從定義其在地風貌的知名作家逝世，到持續審查歷史體制醜聞的調查記者，這些發展凸顯了現代社會中嚴謹敘事與歷史保存的持久重要性。"
       }
     ],
     "questions": [
       {
         "id": "rc-1",
         "type": "主旨題 · Main Idea",
-        "question": "According to the passage, why is building clean energy alone insufficient to handle rising AI electricity demand?",
+        "question": "What is the primary focus of the passage?",
         "options": [
-          "Renewable power plants always cost more than fossil-fuel stations.",
-          "Grids also need resilient infrastructure to handle sudden demand spikes and volatile weather.",
-          "Technology firms have completely stopped investing in cooling efficiency.",
-          "Independent audits prohibit cloud providers from using solar power."
+          "A detailed guide on how to avoid holiday travel delays during winter storms.",
+          "An overview of recent global events, including severe weather travel disruptions, US-China trade extensions, and ongoing geopolitical conflicts.",
+          "An exclusive biography of prominent literary figures and investigative journalists.",
+          "A comprehensive economic forecast on upcoming semiconductor trade restrictions."
         ],
-        "answer": 1,
-        "explanation": "第二段明確指出，惡劣氣候會讓能源市場波動（volatile），因此必須搭配更具韌性的基礎設施（resilient infrastructure）來承受突發需求高峰，避免引發停電（triggering blackouts）。"
+        "answer": 2,
+        "explanation": "文章全面涵蓋了多項近期重大新聞焦點，包含美國惡劣天候造成的交通混亂、美中貿易協定延長、烏克蘭衝突與文化界動態，因此選項 B 為正確的主旨。"
       },
       {
         "id": "rc-2",
         "type": "細節題 · Detail",
-        "question": "Why are some municipalities drafting stricter permitting rules for new data centers?",
+        "question": "According to the passage, what agreement was recently reached between the United States and China?",
         "options": [
-          "To eliminate all digital innovation in major cities.",
-          "To ensure facilities invest in local storage or verifiable clean power and curb exaggerated claims.",
-          "To encourage utilities to keep fossil-fuel plants permanently running.",
-          "To prevent researchers from studying grid forecasting."
+          "They agreed to completely eliminate all semiconductor tariffs immediately.",
+          "They decided to terminate all diplomatic communications.",
+          "They agreed to extend their trade truce by six months.",
+          "They signed a joint pact regarding satellite internet governance."
         ],
-        "answer": 1,
-        "explanation": "第三段說明地方政府要求新設施建置在地儲能或簽訂可查核的潔淨電力合約，目的是遏止誇大的行銷宣稱（curb exaggerated marketing claims）並確保實質進展。"
+        "answer": 3,
+        "explanation": "根據第二段內容，美中雙方已正式同意將貿易休戰期延長六個月（extend their trade truce by an additional six months），故選 C。"
       }
     ],
-    "wordCount": 304
+    "wordCount": 225
   },
   "writingWorkshop": {
     "patterns": [
       {
-        "name": "讓步 ＋ 必要條件句型",
-        "template": "Although A, B cannot guarantee C unless D.",
-        "fromArticle": "Although wind farms and solar arrays can be constructed relatively quickly, energy markets remain volatile unless cities also build smarter, more resilient infrastructure.",
-        "example": "Although online courses can be launched quickly, they cannot guarantee learning outcomes unless students also practice consistently.",
-        "tip": "非常適合 TOEFL / IELTS 議論文主體段，先承認單一解方的優點，再精準切入必要條件，論證層次感立刻拉滿。"
+        "name": "分詞構句表伴隨狀況",
+        "template": "..., [现在分詞短語 / 過去分詞短語], ...",
+        "fromArticle": "..., casting a dark shadow over the prospects of a sustainable ceasefire.",
+        "example": "Severe weather disrupted travel plans across the nation, stranding thousands of passengers at major airports.",
+        "tip": "適用於寫作中描述某一事件帶來的直接連帶結果或副帶影響，能提升句式多樣性。"
       },
       {
-        "name": "正反觀點平衡對比",
-        "template": "Optimists contend that ... Skeptics counter that ...",
-        "fromArticle": "Optimists contend that artificial intelligence itself may unlock breakthroughs... Skeptics counter that efficiency gains often stimulate even greater consumption.",
-        "example": "Optimists contend that automation creates higher-value jobs. Skeptics counter that rapid transitions displace workers before retraining programs catch up.",
-        "tip": "用 contend / counter 取代重複的 think / say，能展現客觀學術語氣並自然引出結論段的權衡。"
+        "name": "介系詞短語置於句首作背景引導",
+        "template": "In the ongoing [noun], recent [noun] have resulted in [result].",
+        "fromArticle": "In the ongoing conflict involving Russia and Ukraine, recent strikes have resulted in tragic civilian casualties...",
+        "example": "In the ongoing debate regarding technological governance, policymakers have emphasized the need for stricter regulations.",
+        "tip": "適合用於論說文開頭，迅速建立討論的特定情境與脈絡。"
       }
     ],
     "upgrades": [
       {
-        "basic": "big jump",
-        "advanced": "unprecedented surge",
-        "note": "描寫劇烈成長或需求暴增時更有張力"
+        "basic": "make worse",
+        "advanced": "complicate",
+        "note": "學術寫作中用以表達「使複雜化、使惡化」遠比直接用 make bad 更具專業度。"
       },
       {
-        "basic": "check carefully",
-        "advanced": "scrutinize",
-        "note": "特別適合用在政策、報告、企業承諾的審查"
+        "basic": "show",
+        "advanced": "underscore",
+        "note": "表達「強調、凸顯」時，underscore 較 show 更具批判性與力道。"
       },
       {
-        "basic": "stop / reduce bad things",
-        "advanced": "mitigate / curb",
-        "note": "mitigate 側重緩和衝擊；curb 側重遏止過度行為"
+        "basic": "problem",
+        "advanced": "friction",
+        "note": "描述外交或國家關係間的磨擦與衝突時，friction 比 problem 精準。"
       }
     ],
     "miniPrompt": {
-      "prompt": "用 1–2 句英文寫出你認為城市應該如何應對 AI 用電增加（請試著用上下方指定字詞）：",
+      "prompt": "請寫一句話，探討國際貿易政策調整或地緣政治的影響。（需包含 targetWords 中的 3 個詞）",
       "targetWords": [
-        "mitigate",
-        "resilient",
-        "scrutinize"
+        "interdependence",
+        "friction",
+        "scrutiny"
       ],
-      "sampleAnswer": "To mitigate rising electricity demand, governments should build more resilient power grids and closely scrutinize data centers' sustainability commitments."
+      "sampleAnswer": "The economic interdependence between superpowers often generates diplomatic friction, requiring intense regulatory scrutiny."
     }
   },
   "words": [
     {
       "id": "d20261224-1",
-      "en": "ubiquitous",
-      "phonetic": "/juːˈbɪk.wɪ.təs/",
-      "pos": "adj.",
-      "zh": "無處不在的；普遍存在的",
+      "en": "complicate",
+      "phonetic": "/ˈkɑːmplɪkeɪt/",
+      "pos": "vt.",
+      "zh": "使複雜化、使混亂",
       "exam": [
         "TOEFL",
         "IELTS"
       ],
-      "level": "C1",
+      "level": "B2",
       "breakdown": [
         {
-          "part": "ubique",
-          "role": "字根",
-          "meaning": "到處（拉丁文）"
+          "part": "com-",
+          "role": "字首",
+          "meaning": "共同"
         },
         {
-          "part": "-ous",
+          "part": "plic",
+          "role": "字根",
+          "meaning": "摺疊"
+        },
+        {
+          "part": "-ate",
           "role": "字尾",
-          "meaning": "充滿…的"
+          "meaning": "動詞字尾"
         }
       ],
-      "memory": "想像到處（ubique）都能看見黃澄澄的奶蛙。",
+      "memory": "事情摺疊（plic）在一起，就變得複雜了。",
       "synonyms": [
-        "omnipresent",
-        "pervasive",
-        "universal"
+        "make complex",
+        "entangle"
       ],
-      "example": "Smartphones have become ubiquitous tools in modern education.",
-      "exampleZh": "智慧型手機已成為現代教育中無處不在的工具。"
+      "example": "Severe weather systems have begun to severely complicate holiday travel.",
+      "exampleZh": "嚴峻的氣象系統已開始嚴重打亂假期旅遊。"
     },
     {
       "id": "d20261224-2",
-      "en": "unprecedented surge",
-      "phonetic": "/ʌnˈpres.ɪ.den.tɪd sɜːrdʒ/",
-      "pos": "phr.",
-      "zh": "前所未有的激增（搭配詞）",
+      "en": "meteorological",
+      "phonetic": "/ˌmiːtiəruˈlɑːdʒɪkl/",
+      "pos": "adj.",
+      "zh": "氣象學的、氣象的",
       "exam": [
-        "IELTS",
-        "TOEFL"
+        "TOEFL",
+        "IELTS"
       ],
       "level": "C1",
       "breakdown": [
         {
-          "part": "un- + pre- + ced",
-          "role": "字首＋字根",
-          "meaning": "沒有先例地"
+          "part": "meteor",
+          "role": "字根",
+          "meaning": "大氣現象"
         },
         {
-          "part": "surge",
-          "role": "名詞",
-          "meaning": "急遽上升；湧現"
+          "part": "-logy",
+          "role": "字根",
+          "meaning": "學科"
+        },
+        {
+          "part": "-ical",
+          "role": "字尾",
+          "meaning": "形容詞字尾"
         }
       ],
-      "memory": "取代普通的 big jump，IELTS Task 1 圖表寫作超好用。",
+      "memory": "meteor（流星／大氣現象）加上 -logical 變成氣象學的。",
       "synonyms": [
-        "sharp rise",
-        "dramatic spike",
-        "rapid jump"
+        "weather-related",
+        "atmospheric"
       ],
-      "example": "Hospitals prepared for an unprecedented surge in seasonal flu cases.",
-      "exampleZh": "醫院為季節性流感病例前所未有的激增做好準備。"
+      "example": "Meteorological agencies have issued widespread blizzard warnings.",
+      "exampleZh": "氣象機構已發布廣泛的暴風雪警報。"
     },
     {
       "id": "d20261224-3",
-      "en": "mitigate",
-      "phonetic": "/ˈmɪt.ɪ.ɡeɪt/",
-      "pos": "vt.",
-      "zh": "減輕；緩和（傷害、風險）",
+      "en": "logistical",
+      "phonetic": "/ləˈdʒɪstɪkl/",
+      "pos": "adj.",
+      "zh": "後勤的、物流的",
       "exam": [
         "TOEFL",
         "IELTS"
@@ -194,131 +184,123 @@
       "level": "C1",
       "breakdown": [
         {
-          "part": "mitis",
-          "role": "字根",
-          "meaning": "溫和的；柔軟的"
+          "part": "logistic",
+          "role": "核心字",
+          "meaning": "後勤"
         },
         {
-          "part": "-ate",
+          "part": "-al",
           "role": "字尾",
-          "meaning": "使成為…"
+          "meaning": "形容詞字尾"
         }
       ],
-      "memory": "把衝擊變溫和（mitis），就是「減輕、緩和」。",
+      "memory": "大型活動背後的規劃與運輸安排就是 logistical。",
       "synonyms": [
-        "alleviate",
-        "ease",
-        "soften"
+        "operational",
+        "organizational"
       ],
-      "example": "Planting urban trees helps mitigate extreme summer heat.",
-      "exampleZh": "種植都市樹木有助於緩和夏季極端高溫。"
+      "example": "Thousands of flights have faced delays, creating substantial logistical challenges.",
+      "exampleZh": "數千個航班面臨延誤，造成巨大的後勤挑戰。"
     },
     {
       "id": "d20261224-4",
-      "en": "volatile",
-      "phonetic": "/ˈvɒl.ə.taɪl/",
-      "pos": "adj.",
-      "zh": "動盪的；劇烈波動的",
+      "en": "interdependence",
+      "phonetic": "/ˌɪntərdɪˈpendəns/",
+      "pos": "n.",
+      "zh": "相互依存、互賴",
       "exam": [
-        "IELTS",
-        "TOEFL"
+        "TOEFL",
+        "IELTS"
       ],
       "level": "C1",
       "breakdown": [
         {
-          "part": "vol",
-          "role": "字根",
-          "meaning": "飛（volare）"
+          "part": "inter-",
+          "role": "字首",
+          "meaning": "互相"
         },
         {
-          "part": "-atile",
-          "role": "字尾",
-          "meaning": "容易…的"
+          "part": "dependence",
+          "role": "字根",
+          "meaning": "依賴"
         }
       ],
-      "memory": "像隨時會飛走（vol）一樣捉摸不定＝動盪、易變。",
+      "memory": "inter（互相）+ dependence（依賴）= 相互依存。",
       "synonyms": [
-        "unstable",
-        "unpredictable",
-        "turbulent"
+        "interconnectedness",
+        "mutual reliance"
       ],
-      "example": "Commodity prices often become volatile during global supply disruptions.",
-      "exampleZh": "全球供應鏈中斷期間，原物料價格往往變得劇烈波動。"
+      "example": "This highlights the complex economic interdependence between the two global superpowers.",
+      "exampleZh": "這凸顯了兩個全球超級大國之間複雜的經濟相互依存關係。"
     },
     {
       "id": "d20261224-5",
-      "en": "resilient",
-      "phonetic": "/rɪˈzɪl.jənt/",
-      "pos": "adj.",
-      "zh": "有韌性的；能迅速恢復的",
+      "en": "friction",
+      "phonetic": "/ˈfrɪkʃn/",
+      "pos": "n.",
+      "zh": "摩擦、意見衝突",
       "exam": [
-        "IELTS",
-        "TOEFL"
+        "TOEFL",
+        "IELTS"
       ],
-      "level": "B2-C1",
+      "level": "B2",
       "breakdown": [
         {
-          "part": "re-",
-          "role": "字首",
-          "meaning": "向後；再次"
-        },
-        {
-          "part": "sili",
+          "part": "frict",
           "role": "字根",
-          "meaning": "彈回（salire）"
+          "meaning": "摩擦"
         },
         {
-          "part": "-ent",
+          "part": "-ion",
           "role": "字尾",
-          "meaning": "形容詞字尾"
+          "meaning": "名詞字尾"
         }
       ],
-      "memory": "被壓下去還能再（re-）彈回來（sili）＝很有韌性。",
+      "memory": "物理上的摩擦力（friction）引申為人際或國際間的衝突。",
       "synonyms": [
-        "adaptable",
-        "robust",
-        "durable"
+        "conflict",
+        "tension"
       ],
-      "example": "Cities are investing in more resilient coastal flood defenses.",
-      "exampleZh": "各城市正投資打造更具韌性的沿海防洪設施。"
+      "example": "Policy discussions regarding chip restrictions continue to generate diplomatic friction.",
+      "exampleZh": "關於晶片限制的政策討論持續引發外交摩擦。"
     },
     {
       "id": "d20261224-6",
-      "en": "scrutinize",
-      "phonetic": "/ˈskruː.tɪ.naɪz/",
-      "pos": "vt.",
-      "zh": "仔細審查；嚴格檢視",
+      "en": "ceasefire",
+      "phonetic": "/ˈsiːsfɑːr/",
+      "pos": "n.",
+      "zh": "停火、休戰",
       "exam": [
-        "TOEFL"
+        "TOEFL",
+        "IELTS"
       ],
-      "level": "C1",
+      "level": "B2",
       "breakdown": [
         {
-          "part": "scrut",
+          "part": "cease",
           "role": "字根",
-          "meaning": "搜尋；翻找"
+          "meaning": "停止"
         },
         {
-          "part": "-ize",
-          "role": "字尾",
-          "meaning": "使…化"
+          "part": "fire",
+          "role": "字根",
+          "meaning": "開火"
         }
       ],
-      "memory": "像翻箱倒櫃把細節找出來檢查＝仔細審查。",
+      "memory": "停止（cease）開火（fire）就是停火協議。",
       "synonyms": [
-        "examine",
-        "inspect",
-        "audit"
+        "truce",
+        "armistice"
       ],
-      "example": "Regulators plan to scrutinize the new privacy policy closely.",
-      "exampleZh": "監管機關計畫嚴格審查這項新的隱私政策。"
+      "example": "Recent strikes cast a dark shadow over the prospects of a sustainable ceasefire.",
+      "exampleZh": "近期的攻擊為永續停火的前景投下重度陰影。"
     },
     {
       "id": "d20261224-7",
-      "en": "mandate",
-      "phonetic": "/ˈmæn.deɪt/",
-      "pos": "vt.",
-      "zh": "強制規定；授權命令",
+      "en": "governance",
+      "phonetic": "/ˈɡʌvərnəns/",
+      "pos": "n.",
+      "zh": "治理、管理方式",
       "exam": [
         "TOEFL",
         "IELTS"
@@ -326,177 +308,212 @@
       "level": "C1",
       "breakdown": [
         {
-          "part": "man-",
+          "part": "govern",
           "role": "字根",
-          "meaning": "手（manus）"
+          "meaning": "統治、管理"
         },
         {
-          "part": "dat",
-          "role": "字根",
-          "meaning": "給予（dare）"
+          "part": "-ance",
+          "role": "字尾",
+          "meaning": "名詞字尾"
         }
       ],
-      "memory": "親手（man）交給（dat）你的硬性命令＝強制規定。",
+      "memory": "govern（統治）的名詞形態，指企業或國家的治理機制。",
       "synonyms": [
-        "require",
-        "compel",
-        "decree"
+        "administration",
+        "management"
       ],
-      "example": "Safety laws mandate regular inspections for public bridges.",
-      "exampleZh": "安全法規強制規定公共橋梁必須定期檢驗。"
+      "example": "Concurrently, technological governance has drawn intense scrutiny.",
+      "exampleZh": "同時，技術治理也引發了強烈的審查。"
     },
     {
       "id": "d20261224-8",
-      "en": "curb",
-      "phonetic": "/kɜːrb/",
-      "pos": "vt.",
-      "zh": "遏止；控制（不良現象）",
+      "en": "scrutiny",
+      "phonetic": "/ˈskruːtəni/",
+      "pos": "n.",
+      "zh": "詳細審查、仔細監視",
       "exam": [
-        "IELTS",
-        "TOEFL"
+        "TOEFL",
+        "IELTS"
       ],
-      "level": "B2-C1",
+      "level": "C1",
       "breakdown": [
         {
-          "part": "curb",
-          "role": "核心字",
-          "meaning": "原指馬的勒繩、路緣石"
+          "part": "scrutin",
+          "role": "字根",
+          "meaning": "細看"
+        },
+        {
+          "part": "-y",
+          "role": "字尾",
+          "meaning": "名詞字尾"
         }
       ],
-      "memory": "像拉緊韁繩把失控的東西勒住＝遏止、限制。",
+      "memory": "像偵探拿放大鏡仔細檢視（scrutiny）。",
       "synonyms": [
-        "restrain",
-        "check",
-        "contain"
+        "examination",
+        "inspection"
       ],
-      "example": "New transit lanes are intended to curb downtown traffic congestion.",
-      "exampleZh": "新的大眾運輸專用道旨在遏止市中心交通壅塞。"
+      "example": "Investigative reporters continue to scrutinize historical institutional scandals under public scrutiny.",
+      "exampleZh": "在公眾的嚴格審查下，調查記者持續審查歷史體制醜聞。"
     },
     {
       "id": "d20261224-9",
-      "en": "contend",
-      "phonetic": "/kənˈtend/",
-      "pos": "vi./vt.",
-      "zh": "主張；辯稱；競爭",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "con-",
-          "role": "字首",
-          "meaning": "共同；加強"
-        },
-        {
-          "part": "tend",
-          "role": "字根",
-          "meaning": "伸展；用力"
-        }
-      ],
-      "memory": "用力往前延伸自己的觀點＝主張（議論文 argue 的高級替代詞）。",
-      "synonyms": [
-        "argue",
-        "assert",
-        "maintain"
-      ],
-      "example": "Critics contend that the policy favors large corporations over small shops.",
-      "exampleZh": "批評者主張該政策偏袒大型企業而非小型商家。"
-    },
-    {
-      "id": "d20261224-10",
-      "en": "offset its footprint",
-      "phonetic": "/ˈɒf.set ɪts ˈfʊt.prɪnt/",
-      "pos": "phr.",
-      "zh": "抵銷其環境足跡（搭配詞）",
-      "exam": [
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "off- + set",
-          "role": "動詞",
-          "meaning": "抵銷；彌補"
-        },
-        {
-          "part": "footprint",
-          "role": "名詞",
-          "meaning": "足跡（常用於碳足跡）"
-        }
-      ],
-      "memory": "環保、氣候議題寫作萬用高分搭配詞。",
-      "synonyms": [
-        "compensate for emissions",
-        "neutralize impact"
-      ],
-      "example": "The airline invests in reforestation to offset its footprint.",
-      "exampleZh": "該航空公司投資造林計畫以抵銷其碳足跡。"
-    },
-    {
-      "id": "d20261224-11",
-      "en": "stimulate",
-      "phonetic": "/ˈstɪm.jʊ.leɪt/",
-      "pos": "vt.",
-      "zh": "刺激；促進；激發",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "B2-C1",
-      "breakdown": [
-        {
-          "part": "stimul",
-          "role": "字根",
-          "meaning": "刺棒；激勵物"
-        },
-        {
-          "part": "-ate",
-          "role": "字尾",
-          "meaning": "使成為…"
-        }
-      ],
-      "memory": "用刺棒輕推一下讓馬跑起來＝刺激、帶動。",
-      "synonyms": [
-        "spur",
-        "boost",
-        "encourage"
-      ],
-      "example": "Lower borrowing costs can stimulate investment in green technology.",
-      "exampleZh": "較低的借貸成本能刺激綠色科技的投資。"
-    },
-    {
-      "id": "d20261224-12",
-      "en": "pragmatic",
-      "phonetic": "/præɡˈmæt.ɪk/",
+      "en": "unauthorized",
+      "phonetic": "/ʌnˈɔːθəraɪzd/",
       "pos": "adj.",
-      "zh": "務實的；講求實際效益的",
+      "zh": "未經授權的、擅自的",
       "exam": [
-        "IELTS",
-        "TOEFL"
+        "TOEFL",
+        "IELTS"
       ],
-      "level": "C1",
+      "level": "B2",
       "breakdown": [
         {
-          "part": "pragm",
-          "role": "字根",
-          "meaning": "事務；實行（希臘文）"
+          "part": "un-",
+          "role": "字首",
+          "meaning": "不、非"
         },
         {
-          "part": "-atic",
+          "part": "author",
+          "role": "字根",
+          "meaning": "權威、授權"
+        },
+        {
+          "part": "-ized",
           "role": "字尾",
           "meaning": "形容詞字尾"
         }
       ],
-      "memory": "只看實際（pragm）能不能執行＝務實的。",
+      "memory": "un（沒有）+ authorized（授權的）= 未經授權的。",
       "synonyms": [
-        "practical",
-        "realistic",
-        "sensible"
+        "unlicensed",
+        "illicit"
       ],
-      "example": "Leaders called for a pragmatic approach to balancing growth and safety.",
-      "exampleZh": "領袖們呼籲採取務實作法來平衡成長與安全。"
+      "example": "The company justified its decision by claiming Ukraine had engaged in unauthorized drone activity.",
+      "exampleZh": "該公司以烏克蘭從事未經授權的無人機活動為由，為其決定辯護。"
+    },
+    {
+      "id": "d20261224-10",
+      "en": "underscore",
+      "phonetic": "/ˌʌndərˈskɔːr/",
+      "pos": "vt.",
+      "zh": "強調、在...之下劃線",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "under-",
+          "role": "字首",
+          "meaning": "在...下面"
+        },
+        {
+          "part": "score",
+          "role": "字根",
+          "meaning": "劃線"
+        }
+      ],
+      "memory": "在重點下方劃線（score），也就是強調的意思。",
+      "synonyms": [
+        "emphasize",
+        "highlight"
+      ],
+      "example": "These developments underscore the enduring importance of rigorous storytelling.",
+      "exampleZh": "這些發展凸顯了嚴謹敘事的持久重要性。"
+    },
+    {
+      "id": "d20261224-11",
+      "en": "trade truce",
+      "phonetic": "/treɪd truːs/",
+      "pos": "phr.",
+      "zh": "貿易休戰協議",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "trade",
+          "role": "核心字",
+          "meaning": "貿易"
+        },
+        {
+          "part": "truce",
+          "role": "核心字",
+          "meaning": "休戰"
+        }
+      ],
+      "memory": "兩國在貿易戰中暫時停火，稱為 trade truce。",
+      "synonyms": [
+        "trade ceasefire"
+      ],
+      "example": "The US and China agree to extend trade truce by six months.",
+      "exampleZh": "美國與中國同意將貿易休戰期延長六個月。"
+    },
+    {
+      "id": "d20261224-12",
+      "en": "blizzard warning",
+      "phonetic": "/ˈblɪzərd ˈwɔːrnɪŋ/",
+      "pos": "phr.",
+      "zh": "暴風雪警報",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "B2",
+      "breakdown": [
+        {
+          "part": "blizzard",
+          "role": "核心字",
+          "meaning": "暴風雪"
+        },
+        {
+          "part": "warning",
+          "role": "核心字",
+          "meaning": "警告"
+        }
+      ],
+      "memory": "氣象局針對強烈暴風雪發布的正式警報。",
+      "synonyms": [
+        "snowstorm alert"
+      ],
+      "example": "Blizzard warnings are in place across large parts of the central US.",
+      "exampleZh": "美國中部大片地區已發布暴風雪警報。"
     }
-  ]
+  ],
+  "sources": [
+    {
+      "name": "BBC News",
+      "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "name": "BBC News",
+      "title": "US and China agree to extend trade truce by six months",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "name": "BBC News",
+      "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+      "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "name": "BBC News",
+      "title": "Severe weather sweeps across US on busiest travel day before Christmas",
+      "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss"
+    }
+  ],
+  "factCheck": {
+    "disclaimer": "本文為托福／雅思閱讀與寫作練習改寫（非原始新聞報導），請點擊下方原始新聞連結查證時事細節。",
+    "targetWordsMatched": 11,
+    "targetWordsTotal": 12,
+    "missingWords": [
+      "blizzard warning"
+    ],
+    "ungroundedNumbersFound": []
+  }
 }

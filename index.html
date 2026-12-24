@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>奶蛙單字日報 × 奶蛙大戰</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #fef9c3;
+      background-image:
+        radial-gradient(at 10% 6%, rgba(253, 224, 71, 0.55) 0px, transparent 46%),
+        radial-gradient(at 90% 12%, rgba(134, 239, 172, 0.45) 0px, transparent 46%),
+        radial-gradient(at 50% 95%, rgba(254, 249, 195, 0.85) 0px, transparent 52%),
+        radial-gradient(#e5d58a 1.2px, transparent 1.2px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      min-height: 100vh;
+    }
+    .naiwa-card {
+      background: rgba(255, 253, 240, 0.96);
+      border: 2.5px solid #facc15;
+      box-shadow: 0 6px 0 -1px rgba(202, 138, 4, 0.22), 0 12px 26px -12px rgba(120, 88, 12, 0.2);
+    }
+    .arena-pond {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef9c3 48%, #dcfce7 100%);
+      border: 2.5px solid #facc15;
+    }
+    .arena-phase2 {
+      background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 48%, #fae8ff 100%) !important;
+      border-color: #f43f5e !important;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes frogBob {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-5px) scaleY(1.03); }
+    }
+    @keyframes attackRight {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(48px) scale(1.14) rotate(8deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes attackLeft {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(-48px) scale(1.14) rotate(-8deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes phase2Glow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.7)); }
+      50% { filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.95)); }
+    }
+    @keyframes floatDmg {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      30% { transform: translateY(-14px) scale(1.2); }
+      100% { opacity: 0; transform: translateY(-44px) scale(1.05); }
+    }
+    .animate-pop { animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .frog-bob { animation: frogBob 1.9s ease-in-out infinite; }
+    .frog-attack-right { animation: attackRight 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .frog-attack-left { animation: attackLeft 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-shake { animation: shake 0.34s ease-in-out; }
+    .boss-phase2-aura { animation: phase2Glow 1.1s ease-in-out infinite; }
+    .float-dmg { animation: floatDmg 0.85s ease-out forwards; }
+    .player-ko {
+      transform: rotate(-88deg) translate(-8px, 8px) scale(0.92);
+      filter: grayscale(0.55) brightness(0.9);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .boss-ko {
+      transform: rotate(92deg) translate(8px, 10px) scale(0.92);
+      filter: grayscale(0.65) brightness(0.85);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .shield-ring {
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.6), 0 0 16px rgba(56, 189, 248, 0.45);
+      border-radius: 9999px;
+    }
+    .game-bg-naiwa {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="text-amber-950 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+  <!-- 奶蛙背景浮水印 -->
+  <div class="game-bg-naiwa">
+    <svg viewBox="0 0 200 200" class="absolute -bottom-12 -left-12 w-72 h-72 sm:w-96 sm:h-96 opacity-[0.11] -rotate-12">
+      <path d="M40 156 C22 120 30 62 52 34 C72 10 128 10 148 34 C170 62 178 120 160 156 C144 176 56 176 40 156 Z" fill="#facc15" stroke="#ca8a04" stroke-width="6"/>
+      <ellipse cx="100" cy="122" rx="40" ry="42" fill="#fefce8"/>
+      <circle cx="68" cy="52" r="22" fill="#86efac" stroke="#16a34a" stroke-width="5"/>
+      <circle cx="132" cy="52" r="22" fill="#86efac" stroke="#16a34a" stroke-width="5"/>
+      <circle cx="68" cy="52" r="7" fill="#0f172a"/>
+      <circle cx="132" cy="52" r="7" fill="#0f172a"/>
+      <path d="M78 80 Q100 92 122 80" fill="none" stroke="#854d0e" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <svg viewBox="0 0 200 200" class="absolute -top-10 -right-12 w-64 h-64 sm:w-80 sm:h-80 opacity-[0.09] rotate-12">
+      <path d="M40 156 C22 120 30 62 52 34 C72 10 128 10 148 34 C170 62 178 120 160 156 C144 176 56 176 40 156 Z" fill="#a855f7" stroke="#581c87" stroke-width="6"/>
+      <ellipse cx="100" cy="122" rx="40" ry="42" fill="#f3e8ff"/>
+      <circle cx="68" cy="52" r="22" fill="#fca5a5" stroke="#991b1b" stroke-width="5"/>
+      <circle cx="132" cy="52" r="22" fill="#fca5a5" stroke="#991b1b" stroke-width="5"/>
+      <circle cx="68" cy="52" r="7" fill="#450a0a"/>
+      <circle cx="132" cy="52" r="7" fill="#450a0a"/>
+    </svg>
+  </div>
+
+  
+  <!-- Word Breakdown Modal (opened when clicking highlighted word in article) -->
+  <div id="word-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/55 backdrop-blur-sm p-4">
+    <div class="naiwa-card rounded-3xl max-w-md w-full p-6 animate-pop space-y-3 relative">
+      <button id="word-modal-close" type="button" aria-label="關閉" class="absolute top-4 right-4 w-8 h-8 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-sm">✕</button>
+      <div id="word-modal-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-box" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-2 sm:px-0"></div>
+
+  <!-- Player KO Revive Modal -->
+  <div id="revive-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+    <div class="naiwa-card rounded-3xl max-w-sm w-full p-6 text-center animate-pop">
+      <div class="w-20 h-20 mx-auto mb-2">
+        <svg viewBox="0 0 96 92" class="w-full h-full player-ko">
+          <path d="M22 72 C14 56 17 30 27 16 C35 6 61 6 69 16 C79 30 82 56 74 72 C68 80 28 80 22 72 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+          <ellipse cx="48" cy="56" rx="18" ry="18" fill="#fefce8"/>
+          <circle cx="34" cy="24" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.5"/>
+          <circle cx="62" cy="24" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.5"/>
+          <path d="M30 20 L38 28 M38 20 L30 28 M58 20 L66 28 M66 20 L58 28" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-black text-rose-600 mb-1">奶蛙被擊倒了！</h3>
+      <p class="text-xs text-amber-900/80 mb-3">照著完整打出剛才答錯的單字，就能恢復 50% 血量並獲得護盾復活！</p>
+      <div class="bg-yellow-100 border-2 border-yellow-400 rounded-2xl p-3 mb-3">
+        <div id="revive-word-en" class="text-xl font-black tracking-wide text-amber-950">ubiquitous</div>
+        <div id="revive-word-zh" class="text-xs font-bold text-amber-800 mt-0.5">無處不在的</div>
+      </div>
+      <form id="revive-form" class="space-y-2.5">
+        <input id="revive-input" type="text" autocomplete="off" spellcheck="false" placeholder="輸入完整英文單字復活..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-yellow-400 bg-white text-center font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+        <div id="revive-error" class="text-xs font-bold text-rose-600 min-h-[16px]"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow transition">✨ 拼字復活</button>
+        <button id="revive-restart-btn" type="button" class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition">重新開始這輪</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 py-5 sm:py-7 space-y-5">
+    <!-- Header & Dual-Tab Nav -->
+    <header class="naiwa-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-yellow-100 border-2 border-yellow-400 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M18 52 C14 44 16 28 20 19 C23 11 41 11 44 19 C48 28 50 44 46 52 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>
+            <ellipse cx="32" cy="40" rx="11" ry="12" fill="#fefce8"/>
+            <circle cx="24" cy="21" r="6.5" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+            <circle cx="40" cy="21" r="6.5" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+            <circle cx="24" cy="21" r="2.2" fill="#0f172a"/>
+            <circle cx="40" cy="21" r="2.2" fill="#0f172a"/>
+            <path d="M26 30 Q32 33 38 30" fill="none" stroke="#854d0e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-black tracking-tight">奶蛙單字日報</h1>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-400 text-[10px] font-extrabold text-emerald-800">TOEFL · IELTS</span>
+          </div>
+          <p class="text-xs sm:text-sm text-amber-800/80 font-medium">每日新聞難字字根拆解 × 奶蛙即時對戰道場</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2">
+        <button id="tab-daily-btn" type="button" class="px-4 py-2 rounded-2xl text-sm font-extrabold bg-yellow-400 text-amber-950 border-2 border-amber-700/20 shadow-sm transition">
+          📰 今日日報
+        </button>
+        <button id="tab-battle-btn" type="button" class="px-4 py-2 rounded-2xl text-sm font-extrabold bg-white/80 hover:bg-yellow-100 text-amber-900 border-2 border-yellow-300 transition">
+          🐸 奶蛙大戰
+        </button>
+        <button id="sound-toggle-btn" type="button" title="切換音效" class="px-3 py-2 rounded-2xl text-sm font-bold bg-white/80 border-2 border-yellow-300 hover:bg-yellow-100 transition">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: DAILY DIGEST -->
+    <section id="panel-daily" class="space-y-5 animate-pop">
+      <div class="naiwa-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+              <span id="daily-date-badge" class="px-2.5 py-0.5 rounded-full bg-yellow-200 border border-yellow-400 text-amber-950">2026-12-24</span>
+              <span id="daily-source-badge" class="text-amber-800/80">BBC / NPR 國際新聞精選</span>
+              <span id="daily-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">6 個核心難字</span>
+            </div>
+            <h2 id="daily-title" class="text-xl sm:text-2xl font-black text-amber-950">AI 基礎建設與全球能源轉型特輯</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="archive-select" aria-label="選擇歷史日報" class="px-3 py-2 rounded-xl border-2 border-yellow-400 bg-white text-xs sm:text-sm font-bold text-amber-950 focus:outline-none">
+              <option value="latest">最新一期日報</option>
+            </select>
+            <button id="daily-to-battle-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-sm transition">
+              ⚔️ 用這期單字開戰
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-yellow-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-amber-800 mr-1">考試篩選：</span>
+            <button data-exam="ALL" class="exam-filter-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-800 text-yellow-50 transition">全部</button>
+            <button data-exam="TOEFL" class="exam-filter-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white border border-yellow-300 text-amber-900 hover:bg-yellow-100 transition">TOEFL 托福</button>
+            <button data-exam="IELTS" class="exam-filter-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white border border-yellow-300 text-amber-900 hover:bg-yellow-100 transition">IELTS 雅思</button>
+          </div>
+          <span id="data-mode-indicator" class="text-[11px] font-bold text-amber-700/80">載入資料中…</span>
+        </div>
+      </div>
+
+      <!-- Full Daily Article Section -->
+      <article id="daily-article-section" class="hidden naiwa-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b-2 border-yellow-200 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-800 text-yellow-50">📖 完整閱讀</span>
+              <span id="article-meta-badge" class="px-2 py-0.5 rounded-full bg-yellow-200 text-amber-950">304 字 · 約 4 分鐘</span>
+              <span class="text-amber-800/80">點選文中黃底單字可看字根拆解</span>
+            </div>
+            <h3 id="article-headline" class="text-xl sm:text-2xl font-black text-amber-950 leading-snug"></h3>
+            <p id="article-headline-zh" class="text-sm font-bold text-amber-800/85"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="toggle-bilingual-btn" type="button" class="px-3 py-1.5 rounded-xl bg-yellow-200 hover:bg-yellow-300 text-amber-950 text-xs font-extrabold border border-yellow-400 transition">隱藏中文對照</button>
+            <button id="article-speak-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold border border-emerald-300 transition">🔊 朗讀全文</button>
+          </div>
+        </div>
+        <div id="article-paragraphs" class="space-y-4 text-[15px] sm:text-base leading-relaxed text-stone-800"></div>
+        <div id="article-rc-section" class="hidden pt-4 border-t-2 border-yellow-200 space-y-3">
+          <div class="text-sm font-black text-amber-950">📝 閱讀理解測驗（2 題）</div>
+          <div id="article-rc-list" class="grid grid-cols-1 gap-3"></div>
+        </div>
+
+        <div id="article-factcheck-box" class="hidden pt-4 border-t-2 border-yellow-200 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 font-extrabold text-amber-900">🛡️ 事實查核提示</span>
+            <span id="factcheck-coverage-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">12/12 字已嵌入</span>
+          </div>
+          <p id="factcheck-disclaimer" class="text-amber-900/80 leading-relaxed"></p>
+          <div id="factcheck-sources" class="flex flex-wrap gap-2 pt-0.5"></div>
+        </div>
+      </article>
+
+      <!-- Daily Writing Workshop -->
+      <section id="daily-writing-section" class="hidden naiwa-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-yellow-200 pb-3">
+          <div class="space-y-0.5">
+            <h3 class="text-lg sm:text-xl font-black text-amber-950">✍️ 每日寫作工坊</h3>
+            <p class="text-xs font-bold text-amber-800/80">從今天文章提煉的高分句型、學術替換詞與微寫作練習</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-purple-100 border border-purple-300 text-[11px] font-extrabold text-purple-900">TOEFL · IELTS 寫作</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-sm font-black text-amber-950">1. 高分句型模板</div>
+          <div id="writing-patterns-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="text-sm font-black text-amber-950">2. 平庸詞 → 學術升級</div>
+          <div id="writing-upgrades-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+        <div id="writing-mini-box" class="bg-yellow-100/70 border-2 border-yellow-300 rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-black text-amber-950">3. 一句話微寫作任務</div>
+          <p id="writing-mini-prompt" class="text-xs sm:text-sm font-bold text-amber-900"></p>
+          <div id="writing-target-chips" class="flex flex-wrap gap-1.5"></div>
+          <textarea id="writing-mini-input" rows="2" placeholder="在這裡試著寫下你的英文句子，用到的目標字詞會自動亮綠燈..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-yellow-400 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="toggle-sample-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-800 hover:bg-amber-900 text-yellow-50 text-xs font-extrabold transition">顯示參考範句</button>
+            <span id="writing-check-status" class="text-xs font-extrabold text-amber-800">已使用 0 / 3 個目標字</span>
+          </div>
+          <div id="writing-sample-answer" class="hidden text-xs sm:text-sm font-medium text-emerald-950 bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3"></div>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between px-1">
+        <h3 class="text-base font-black text-amber-950">🧩 本期核心難字拆解</h3>
+        <span class="text-xs font-bold text-amber-800/80">點右上方「用這期單字開戰」即可進入奶蛙大戰</span>
+      </div>
+      <div id="daily-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: MILK FROG BATTLE -->
+    <section id="panel-battle" class="hidden space-y-4 animate-pop">
+      <!-- Setup bar (visible before starting) -->
+      <div id="battle-setup" class="naiwa-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-black text-amber-950">奶蛙大戰 · 即時單字道場</h2>
+            <p class="text-xs sm:text-sm text-amber-800/80">使用目前所選日報的 <span id="battle-word-count" class="font-black">6</span> 個托福／雅思難字對決魔王奶蛙！</p>
+          </div>
+          <input id="player-name-input" type="text" maxlength="16" placeholder="輸入你的訓練師名字" class="px-3.5 py-2 rounded-xl border-2 border-yellow-400 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400 sm:w-48" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="start-quiz-btn" type="button" class="text-left p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-green-50 border-2 border-emerald-400 hover:-translate-y-1 transition shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">🫧</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900">快打模式</span>
+            </div>
+            <div class="text-lg font-black text-amber-950">泡泡快打四選一</div>
+            <p class="text-xs text-amber-900/80 mt-1">限時內選對中文釋義痛擊魔王，連擊越高傷害越痛！</p>
+          </button>
+
+          <button id="start-spelling-btn" type="button" class="text-left p-5 rounded-2xl bg-gradient-to-br from-yellow-50 to-amber-50 border-2 border-yellow-400 hover:-translate-y-1 transition shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">⚔️</span>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-yellow-300 text-amber-950">高傷模式</span>
+            </div>
+            <div class="text-lg font-black text-amber-950">拼字必殺默寫</div>
+            <p class="text-xs text-amber-900/80 mt-1">看中文與字根提示拼出英文單字，施展雙倍必殺！</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Battle View -->
+      <div id="battle-active" class="hidden space-y-4">
+        <!-- Compact HUD -->
+        <div class="naiwa-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <button id="quit-battle-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-xs font-extrabold text-amber-950 transition">← 退出</button>
+          <div class="flex items-center gap-4 text-center">
+            <div><div class="text-[10px] font-bold text-amber-700">題數</div><div id="hud-progress" class="text-sm font-black">1 / 6</div></div>
+            <div><div class="text-[10px] font-bold text-amber-700">連擊</div><div id="hud-combo" class="text-sm font-black text-orange-600">0 🔥</div></div>
+            <div><div class="text-[10px] font-bold text-amber-700">分數</div><div id="hud-score" class="text-sm font-black text-emerald-700">0</div></div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="skill-shield-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 disabled:opacity-40 text-sky-900 text-xs font-extrabold transition">🛡️ 護盾 <span id="skill-shield-count">(1)</span></button>
+            <button id="skill-frenzy-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 disabled:opacity-40 text-rose-900 text-xs font-extrabold transition">⚡ 狂笑×2 <span id="skill-frenzy-count">(1)</span></button>
+          </div>
+        </div>
+
+        <!-- Question Stage (TOP) -->
+        <div class="naiwa-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span id="timer-label" class="text-amber-800">⏳ 剩餘時間</span>
+              <span id="timer-text" class="font-mono text-rose-600">8.0s</span>
+            </div>
+            <div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden border border-yellow-300">
+              <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-rose-500 transition-all duration-100" style="width:100%"></div>
+            </div>
+          </div>
+
+          <div class="text-center space-y-2 py-2">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="q-exam-tags" class="text-[11px] font-extrabold"></span>
+              <span id="q-pos" class="text-xs font-bold text-amber-700"></span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+              <h3 id="q-prompt" class="text-3xl sm:text-4xl font-black tracking-tight text-amber-950">ubiquitous</h3>
+              <button id="q-speak-btn" type="button" class="p-2 rounded-xl bg-yellow-200 hover:bg-yellow-300 text-sm transition" title="發音">🔊</button>
+            </div>
+            <p id="q-subhint" class="text-xs text-amber-800/80 font-medium"></p>
+          </div>
+
+          <!-- Quiz Options -->
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <!-- Spelling Form -->
+          <form id="spelling-form" class="hidden max-w-md mx-auto space-y-2.5">
+            <div class="flex gap-2">
+              <input id="spelling-input" type="text" autocomplete="off" spellcheck="false" placeholder="輸入英文單字..." class="flex-1 px-4 py-3 rounded-2xl border-2 border-yellow-400 bg-white font-black text-center text-lg focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              <button type="submit" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold shadow-sm transition">出招！</button>
+            </div>
+            <div class="flex justify-center">
+              <button id="spelling-hint-btn" type="button" class="text-xs font-bold text-amber-800 underline hover:text-amber-950">顯示字根拆解提示</button>
+            </div>
+          </form>
+
+          <div id="q-feedback" class="hidden rounded-2xl p-3 text-sm font-bold text-center"></div>
+        </div>
+
+        <!-- Battle Arena (BOTTOM) -->
+        <div id="battle-arena" class="arena-pond rounded-3xl p-4 sm:p-5 space-y-3 shadow-inner">
+          <div class="grid grid-cols-2 gap-4 text-xs font-extrabold">
+            <div class="space-y-1">
+              <div class="flex justify-between gap-2">
+                <span id="arena-player-name" class="truncate text-amber-950">挑戰者的奶蛙</span>
+                <span id="arena-player-hp-text" class="font-mono shrink-0">300 / 300</span>
+              </div>
+              <div class="h-3 bg-white/80 rounded-full overflow-hidden border border-yellow-400">
+                <div id="arena-player-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between gap-2">
+                <span id="arena-boss-hp-text" class="font-mono shrink-0">360 / 360</span>
+                <span id="arena-boss-name" class="truncate text-rose-800">突變魔王奶蛙</span>
+              </div>
+              <div class="h-3 bg-white/80 rounded-full overflow-hidden border border-rose-300">
+                <div id="arena-boss-hp-bar" class="h-full bg-gradient-to-r from-rose-600 to-purple-600 transition-all duration-300 ml-auto" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative flex items-end justify-between px-4 sm:px-10 pt-2 pb-1">
+            <!-- Player Milk Frog -->
+            <div class="relative flex flex-col items-center">
+              <div id="player-dmg-float" class="h-6 text-center"></div>
+              <svg id="player-frog-sprite" viewBox="0 0 96 92" class="w-20 h-20 sm:w-24 sm:h-24 frog-bob">
+                <path d="M22 72 C14 56 17 30 27 16 C35 6 61 6 69 16 C79 30 82 56 74 72 C68 80 28 80 22 72 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+                <ellipse cx="48" cy="56" rx="18" ry="18" fill="#fefce8"/>
+                <circle cx="34" cy="24" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.5"/>
+                <circle cx="62" cy="24" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.5"/>
+                <g id="player-eyes-normal">
+                  <circle cx="34" cy="24" r="3.4" fill="#0f172a"/>
+                  <circle cx="62" cy="24" r="3.4" fill="#0f172a"/>
+                </g>
+                <g id="player-eyes-ko" class="hidden">
+                  <path d="M30 20 L38 28 M38 20 L30 28 M58 20 L66 28 M66 20 L58 28" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                </g>
+                <path d="M38 38 Q48 44 58 38" fill="none" stroke="#854d0e" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="26" cy="37" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.65"/>
+                <ellipse cx="70" cy="37" rx="4.5" ry="2.4" fill="#fb7185" opacity="0.65"/>
+              </svg>
+            </div>
+
+            <div id="battle-status-text" class="text-xs sm:text-sm font-extrabold text-amber-950 text-center pb-4 px-2">準備開戰！快答搶先暴擊！</div>
+
+            <!-- Boss Frog -->
+            <div class="relative flex flex-col items-center">
+              <div id="boss-dmg-float" class="h-6 text-center"></div>
+              <svg id="boss-frog-sprite" viewBox="0 0 96 92" class="w-20 h-20 sm:w-24 sm:h-24 frog-bob">
+                <polygon id="boss-crown" points="32,14 40,2 48,12 56,2 64,14" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+                <path d="M22 72 C14 56 17 30 27 16 C35 6 61 6 69 16 C79 30 82 56 74 72 C68 80 28 80 22 72 Z" fill="#a855f7" stroke="#581c87" stroke-width="3"/>
+                <ellipse cx="48" cy="56" rx="18" ry="18" fill="#f3e8ff"/>
+                <circle cx="34" cy="24" r="10" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/>
+                <circle cx="62" cy="24" r="10" fill="#fca5a5" stroke="#991b1b" stroke-width="2.5"/>
+                <g id="boss-eyes-normal">
+                  <circle cx="34" cy="24" r="3.4" fill="#450a0a"/>
+                  <circle cx="62" cy="24" r="3.4" fill="#450a0a"/>
+                  <path d="M23 15 L41 20 M73 15 L55 20" stroke="#450a0a" stroke-width="3.2" stroke-linecap="round"/>
+                </g>
+                <g id="boss-eyes-ko" class="hidden">
+                  <path d="M30 20 L38 28 M38 20 L30 28 M58 20 L66 28 M66 20 L58 28" stroke="#450a0a" stroke-width="2.8" stroke-linecap="round"/>
+                </g>
+                <path d="M36 42 Q48 34 60 42" fill="none" stroke="#450a0a" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="battle-result" class="hidden naiwa-card rounded-3xl p-6 sm:p-8 text-center space-y-4 animate-pop">
+        <div class="w-24 h-24 mx-auto">
+          <svg viewBox="0 0 96 92" class="w-full h-full frog-bob">
+            <path d="M22 72 C14 56 17 30 27 16 C35 6 61 6 69 16 C79 30 82 56 74 72 C68 80 28 80 22 72 Z" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+            <ellipse cx="48" cy="56" rx="18" ry="18" fill="#fefce8"/>
+            <circle cx="34" cy="24" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.5"/>
+            <circle cx="62" cy="24" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.5"/>
+            <circle cx="34" cy="24" r="3.4" fill="#0f172a"/>
+            <circle cx="62" cy="24" r="3.4" fill="#0f172a"/>
+            <path d="M35 37 Q48 48 61 37" fill="none" stroke="#854d0e" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 id="res-title" class="text-2xl font-black text-amber-950">挑戰完成！</h2>
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="bg-yellow-100 border-2 border-yellow-300 rounded-2xl p-3">
+            <div id="res-score" class="text-2xl font-black text-amber-800">0</div>
+            <div class="text-[11px] font-bold text-amber-700">總分</div>
+          </div>
+          <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-3">
+            <div id="res-acc" class="text-2xl font-black text-emerald-800">0%</div>
+            <div class="text-[11px] font-bold text-emerald-700">正確率</div>
+          </div>
+          <div class="bg-orange-100 border-2 border-orange-300 rounded-2xl p-3">
+            <div id="res-combo" class="text-2xl font-black text-orange-700">0</div>
+            <div class="text-[11px] font-bold text-orange-700">最高連擊</div>
+          </div>
+        </div>
+        <div id="res-wrong-box" class="hidden max-w-lg mx-auto text-left bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-extrabold text-rose-700">需要複習的單字：</div>
+          <ul id="res-wrong-list" class="text-xs text-rose-900 space-y-1"></ul>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+          <button id="res-retry-btn" type="button" class="px-5 py-2.5 rounded-2xl bg-yellow-400 hover:bg-yellow-300 border-2 border-amber-700/20 font-extrabold text-sm text-amber-950 transition">再戰一場</button>
+          <button id="res-daily-btn" type="button" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-yellow-50 border-2 border-yellow-300 font-extrabold text-sm text-amber-900 transition">回日報複習</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const FALLBACK_DAILY = {"date": "2026-12-24", "title": "AI 基礎建設與全球能源轉型特輯", "source": "主題改寫練習文（非原始新聞報導）", "sources": [{"name": "BBC News — World", "title": "BBC News 國際新聞來源頻道", "url": "https://www.bbc.com/news/world"}, {"name": "NPR News", "title": "NPR 國際與科技新聞來源頻道", "url": "https://www.npr.org/sections/news/"}], "factCheck": {"disclaimer": "本文為托福／雅思閱讀與寫作練習改寫，不含虛構統計數字或特定新聞引述；每日自動部署後將直接附上當日 RSS 原始新聞連結供查證。", "targetWordsMatched": 12, "targetWordsTotal": 12, "ungroundedNumbersFound": []}, "article": {"headline": "Powering the AI Era: Can Cities Build Resilient Grids Fast Enough?", "headlineZh": "驅動 AI 時代：城市能夠及時打造具備韌性的電網嗎？", "estimatedMinutes": 4, "paragraphs": [{"en": "In recent years, generative artificial intelligence has shifted from specialized research laboratories to become a ubiquitous feature of modern offices, classrooms, and smartphones. Behind every instantaneous response, however, lies a vast network of hyperscale data centers running continuously around the clock. As technology firms race to expand computing capacity, utility operators across major regions are confronting an unprecedented surge in electricity demand that few infrastructure planners had anticipated.", "zh": "近年來，生成式人工智慧已從專業研究實驗室走向普及，成為現代辦公室、教室與智慧型手機中無處不在的日常工具。然而，每一次即時回應的背後，都是龐大且全天候運轉的超大規模資料中心網路。隨著科技企業競相擴充算力，主要地區的電力公司正面臨前所未有的用電需求激增——這是幾乎沒有基礎設施規劃者預料到的局面。"}, {"en": "To mitigate the strain on aging power grids, policymakers are pursuing two parallel strategies: accelerating renewable energy deployment and encouraging companies to improve chip and cooling efficiency. Although wind farms and solar arrays can be constructed relatively quickly, energy markets remain volatile whenever severe weather disrupts generation, storage, or long-distance transmission lines. Consequently, analysts emphasize that clean power alone cannot guarantee stability unless cities also build smarter, more resilient infrastructure capable of absorbing sudden demand spikes without triggering blackouts.", "zh": "為了減輕老舊電網的負擔，決策者正同步推動兩項策略：加速部署再生能源，以及鼓勵企業提升晶片與散熱效率。儘管風力發電廠與太陽能陣列能相對快速地興建完成，但只要惡劣氣候干擾發電、儲能或長距離輸電線路，能源市場仍會陷入劇烈波動。因此，分析師強調，除非城市同時打造更智慧、更具韌性的基礎設施，使其能在不引發停電的情況下承受突發的需求高峰，否則單靠潔淨能源仍無法確保供電穩定。"}, {"en": "At the same time, environmental regulators have begun to scrutinize corporate sustainability pledges far more closely than before. Several major cloud providers have announced ambitious net-zero goals, yet independent audits reveal that rising energy consumption frequently forces regional grids to keep fossil-fuel plants on standby during peak hours. In response, some municipalities are drafting stricter permitting rules that mandate local battery storage or verifiable clean-power contracts before new facilities can break ground. Such oversight aims to curb exaggerated marketing claims and ensure measurable progress.", "zh": "與此同時，環保監管機構也開始比以往更嚴格地審查企業的永續承諾。數家大型雲端服務供應商宣布了雄心勃勃的淨零目標，但獨立稽核顯示，不斷攀升的能源消耗往往迫使區域電網在尖峰時段讓化石燃料電廠維持備載狀態。為此，部分地方政府正研擬更嚴格的審批規定，強制要求新設施在動工前先建置在地儲能或簽訂可供查核的潔淨電力合約。這類監管旨在遏止誇大的行銷宣稱，並確保實質進展。"}, {"en": "Ultimately, the debate over AI electricity use highlights a broader dilemma about how societies navigate rapid technological transitions. Optimists contend that artificial intelligence itself may unlock breakthroughs in grid forecasting, materials science, and industrial efficiency, helping to offset its footprint over time. Skeptics counter that efficiency gains often stimulate even greater consumption. Balancing innovation with credible climate commitments will therefore remain a pressing challenge requiring pragmatic cooperation between governments, utilities, and technology leaders.", "zh": "歸根究柢，關於 AI 用電量的爭論凸顯出一個更宏觀的兩難：社會該如何應對快速的科技轉型。樂觀派主張，人工智慧本身或許能在電網預測、材料科學與工業效率領域帶來突破，長期有助於抵銷自身的環境足跡；懷疑論者則反駁，效率提升往往會進一步刺激更大的能源消耗。因此，如何在創新與可信的氣候承諾之間取得平衡，仍將是一項迫切的挑戰，需要政府、電力公司與科技領袖務實合作。"}], "questions": [{"id": "rc-1", "type": "主旨題 · Main Idea", "question": "According to the passage, why is building clean energy alone insufficient to handle rising AI electricity demand?", "options": ["Renewable power plants always cost more than fossil-fuel stations.", "Grids also need resilient infrastructure to handle sudden demand spikes and volatile weather.", "Technology firms have completely stopped investing in cooling efficiency.", "Independent audits prohibit cloud providers from using solar power."], "answer": 1, "explanation": "第二段明確指出，惡劣氣候會讓能源市場波動（volatile），因此必須搭配更具韌性的基礎設施（resilient infrastructure）來承受突發需求高峰，避免引發停電（triggering blackouts）。"}, {"id": "rc-2", "type": "細節題 · Detail", "question": "Why are some municipalities drafting stricter permitting rules for new data centers?", "options": ["To eliminate all digital innovation in major cities.", "To ensure facilities invest in local storage or verifiable clean power and curb exaggerated claims.", "To encourage utilities to keep fossil-fuel plants permanently running.", "To prevent researchers from studying grid forecasting."], "answer": 1, "explanation": "第三段說明地方政府要求新設施建置在地儲能或簽訂可查核的潔淨電力合約，目的是遏止誇大的行銷宣稱（curb exaggerated marketing claims）並確保實質進展。"}], "wordCount": 304}, "writingWorkshop": {"patterns": [{"name": "讓步 ＋ 必要條件句型", "template": "Although A, B cannot guarantee C unless D.", "fromArticle": "Although wind farms and solar arrays can be constructed relatively quickly, energy markets remain volatile unless cities also build smarter, more resilient infrastructure.", "example": "Although online courses can be launched quickly, they cannot guarantee learning outcomes unless students also practice consistently.", "tip": "非常適合 TOEFL / IELTS 議論文主體段，先承認單一解方的優點，再精準切入必要條件，論證層次感立刻拉滿。"}, {"name": "正反觀點平衡對比", "template": "Optimists contend that ... Skeptics counter that ...", "fromArticle": "Optimists contend that artificial intelligence itself may unlock breakthroughs... Skeptics counter that efficiency gains often stimulate even greater consumption.", "example": "Optimists contend that automation creates higher-value jobs. Skeptics counter that rapid transitions displace workers before retraining programs catch up.", "tip": "用 contend / counter 取代重複的 think / say，能展現客觀學術語氣並自然引出結論段的權衡。"}], "upgrades": [{"basic": "big jump", "advanced": "unprecedented surge", "note": "描寫劇烈成長或需求暴增時更有張力"}, {"basic": "check carefully", "advanced": "scrutinize", "note": "特別適合用在政策、報告、企業承諾的審查"}, {"basic": "stop / reduce bad things", "advanced": "mitigate / curb", "note": "mitigate 側重緩和衝擊；curb 側重遏止過度行為"}], "miniPrompt": {"prompt": "用 1–2 句英文寫出你認為城市應該如何應對 AI 用電增加（請試著用上下方指定字詞）：", "targetWords": ["mitigate", "resilient", "scrutinize"], "sampleAnswer": "To mitigate rising electricity demand, governments should build more resilient power grids and closely scrutinize data centers' sustainability commitments."}}, "words": [{"id": "d20261224-1", "en": "ubiquitous", "phonetic": "/juːˈbɪk.wɪ.təs/", "pos": "adj.", "zh": "無處不在的；普遍存在的", "exam": ["TOEFL", "IELTS"], "level": "C1", "breakdown": [{"part": "ubique", "role": "字根", "meaning": "到處（拉丁文）"}, {"part": "-ous", "role": "字尾", "meaning": "充滿…的"}], "memory": "想像到處（ubique）都能看見黃澄澄的奶蛙。", "synonyms": ["omnipresent", "pervasive", "universal"], "example": "Smartphones have become ubiquitous tools in modern education.", "exampleZh": "智慧型手機已成為現代教育中無處不在的工具。"}, {"id": "d20261224-2", "en": "unprecedented surge", "phonetic": "/ʌnˈpres.ɪ.den.tɪd sɜːrdʒ/", "pos": "phr.", "zh": "前所未有的激增（搭配詞）", "exam": ["IELTS", "TOEFL"], "level": "C1", "breakdown": [{"part": "un- + pre- + ced", "role": "字首＋字根", "meaning": "沒有先例地"}, {"part": "surge", "role": "名詞", "meaning": "急遽上升；湧現"}], "memory": "取代普通的 big jump，IELTS Task 1 圖表寫作超好用。", "synonyms": ["sharp rise", "dramatic spike", "rapid jump"], "example": "Hospitals prepared for an unprecedented surge in seasonal flu cases.", "exampleZh": "醫院為季節性流感病例前所未有的激增做好準備。"}, {"id": "d20261224-3", "en": "mitigate", "phonetic": "/ˈmɪt.ɪ.ɡeɪt/", "pos": "vt.", "zh": "減輕；緩和（傷害、風險）", "exam": ["TOEFL", "IELTS"], "level": "C1", "breakdown": [{"part": "mitis", "role": "字根", "meaning": "溫和的；柔軟的"}, {"part": "-ate", "role": "字尾", "meaning": "使成為…"}], "memory": "把衝擊變溫和（mitis），就是「減輕、緩和」。", "synonyms": ["alleviate", "ease", "soften"], "example": "Planting urban trees helps mitigate extreme summer heat.", "exampleZh": "種植都市樹木有助於緩和夏季極端高溫。"}, {"id": "d20261224-4", "en": "volatile", "phonetic": "/ˈvɒl.ə.taɪl/", "pos": "adj.", "zh": "動盪的；劇烈波動的", "exam": ["IELTS", "TOEFL"], "level": "C1", "breakdown": [{"part": "vol", "role": "字根", "meaning": "飛（volare）"}, {"part": "-atile", "role": "字尾", "meaning": "容易…的"}], "memory": "像隨時會飛走（vol）一樣捉摸不定＝動盪、易變。", "synonyms": ["unstable", "unpredictable", "turbulent"], "example": "Commodity prices often become volatile during global supply disruptions.", "exampleZh": "全球供應鏈中斷期間，原物料價格往往變得劇烈波動。"}, {"id": "d20261224-5", "en": "resilient", "phonetic": "/rɪˈzɪl.jənt/", "pos": "adj.", "zh": "有韌性的；能迅速恢復的", "exam": ["IELTS", "TOEFL"], "level": "B2-C1", "breakdown": [{"part": "re-", "role": "字首", "meaning": "向後；再次"}, {"part": "sili", "role": "字根", "meaning": "彈回（salire）"}, {"part": "-ent", "role": "字尾", "meaning": "形容詞字尾"}], "memory": "被壓下去還能再（re-）彈回來（sili）＝很有韌性。", "synonyms": ["adaptable", "robust", "durable"], "example": "Cities are investing in more resilient coastal flood defenses.", "exampleZh": "各城市正投資打造更具韌性的沿海防洪設施。"}, {"id": "d20261224-6", "en": "scrutinize", "phonetic": "/ˈskruː.tɪ.naɪz/", "pos": "vt.", "zh": "仔細審查；嚴格檢視", "exam": ["TOEFL"], "level": "C1", "breakdown": [{"part": "scrut", "role": "字根", "meaning": "搜尋；翻找"}, {"part": "-ize", "role": "字尾", "meaning": "使…化"}], "memory": "像翻箱倒櫃把細節找出來檢查＝仔細審查。", "synonyms": ["examine", "inspect", "audit"], "example": "Regulators plan to scrutinize the new privacy policy closely.", "exampleZh": "監管機關計畫嚴格審查這項新的隱私政策。"}, {"id": "d20261224-7", "en": "mandate", "phonetic": "/ˈmæn.deɪt/", "pos": "vt.", "zh": "強制規定；授權命令", "exam": ["TOEFL", "IELTS"], "level": "C1", "breakdown": [{"part": "man-", "role": "字根", "meaning": "手（manus）"}, {"part": "dat", "role": "字根", "meaning": "給予（dare）"}], "memory": "親手（man）交給（dat）你的硬性命令＝強制規定。", "synonyms": ["require", "compel", "decree"], "example": "Safety laws mandate regular inspections for public bridges.", "exampleZh": "安全法規強制規定公共橋梁必須定期檢驗。"}, {"id": "d20261224-8", "en": "curb", "phonetic": "/kɜːrb/", "pos": "vt.", "zh": "遏止；控制（不良現象）", "exam": ["IELTS", "TOEFL"], "level": "B2-C1", "breakdown": [{"part": "curb", "role": "核心字", "meaning": "原指馬的勒繩、路緣石"}], "memory": "像拉緊韁繩把失控的東西勒住＝遏止、限制。", "synonyms": ["restrain", "check", "contain"], "example": "New transit lanes are intended to curb downtown traffic congestion.", "exampleZh": "新的大眾運輸專用道旨在遏止市中心交通壅塞。"}, {"id": "d20261224-9", "en": "contend", "phonetic": "/kənˈtend/", "pos": "vi./vt.", "zh": "主張；辯稱；競爭", "exam": ["TOEFL", "IELTS"], "level": "C1", "breakdown": [{"part": "con-", "role": "字首", "meaning": "共同；加強"}, {"part": "tend", "role": "字根", "meaning": "伸展；用力"}], "memory": "用力往前延伸自己的觀點＝主張（議論文 argue 的高級替代詞）。", "synonyms": ["argue", "assert", "maintain"], "example": "Critics contend that the policy favors large corporations over small shops.", "exampleZh": "批評者主張該政策偏袒大型企業而非小型商家。"}, {"id": "d20261224-10", "en": "offset its footprint", "phonetic": "/ˈɒf.set ɪts ˈfʊt.prɪnt/", "pos": "phr.", "zh": "抵銷其環境足跡（搭配詞）", "exam": ["IELTS"], "level": "C1", "breakdown": [{"part": "off- + set", "role": "動詞", "meaning": "抵銷；彌補"}, {"part": "footprint", "role": "名詞", "meaning": "足跡（常用於碳足跡）"}], "memory": "環保、氣候議題寫作萬用高分搭配詞。", "synonyms": ["compensate for emissions", "neutralize impact"], "example": "The airline invests in reforestation to offset its footprint.", "exampleZh": "該航空公司投資造林計畫以抵銷其碳足跡。"}, {"id": "d20261224-11", "en": "stimulate", "phonetic": "/ˈstɪm.jʊ.leɪt/", "pos": "vt.", "zh": "刺激；促進；激發", "exam": ["TOEFL", "IELTS"], "level": "B2-C1", "breakdown": [{"part": "stimul", "role": "字根", "meaning": "刺棒；激勵物"}, {"part": "-ate", "role": "字尾", "meaning": "使成為…"}], "memory": "用刺棒輕推一下讓馬跑起來＝刺激、帶動。", "synonyms": ["spur", "boost", "encourage"], "example": "Lower borrowing costs can stimulate investment in green technology.", "exampleZh": "較低的借貸成本能刺激綠色科技的投資。"}, {"id": "d20261224-12", "en": "pragmatic", "phonetic": "/præɡˈmæt.ɪk/", "pos": "adj.", "zh": "務實的；講求實際效益的", "exam": ["IELTS", "TOEFL"], "level": "C1", "breakdown": [{"part": "pragm", "role": "字根", "meaning": "事務；實行（希臘文）"}, {"part": "-atic", "role": "字尾", "meaning": "形容詞字尾"}], "memory": "只看實際（pragm）能不能執行＝務實的。", "synonyms": ["practical", "realistic", "sensible"], "example": "Leaders called for a pragmatic approach to balancing growth and safety.", "exampleZh": "領袖們呼籲採取務實作法來平衡成長與安全。"}]};
+
+    const state = {
+      daily: FALLBACK_DAILY,
+      examFilter: 'ALL',
+      showBilingual: true,
+      soundEnabled: true,
+      lastMode: 'quiz',
+      game: null
+    };
+
+    let audioCtx = null;
+    function playTone(freq, dur = 0.12, type = 'sine', delay = 0, vol = 0.12) {
+      if (!state.soundEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx && AC) audioCtx = new AC();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (_) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg, isErr = false) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-lg border-2 animate-pop ${isErr ? 'bg-rose-600 text-white border-rose-300' : 'bg-amber-950 text-yellow-100 border-yellow-400'}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    async function loadDailyData(dateKey = 'latest') {
+      const url = dateKey === 'latest' ? 'data/latest.json' : `data/daily/${dateKey}.json`;
+      const indicator = document.getElementById('data-mode-indicator');
+      try {
+        const res = await fetch(`${url}?t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && Array.isArray(data.words) && data.words.length) {
+          state.daily = data;
+          if (indicator) indicator.textContent = '已同步 GitHub Pages 日報資料';
+        }
+      } catch (_) {
+        state.daily = FALLBACK_DAILY;
+        if (indicator) indicator.textContent = '目前為內建範例預覽（部署後自動讀取 JSON）';
+      }
+      renderDaily();
+    }
+
+    async function loadArchive() {
+      const sel = document.getElementById('archive-select');
+      try {
+        const res = await fetch(`data/archive.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('no archive');
+        const data = await res.json();
+        if (Array.isArray(data.entries)) {
+          sel.innerHTML = data.entries.map((e, i) =>
+            `<option value="${i === 0 ? 'latest' : e.date}">${e.date} · ${e.title} (${e.count}字)</option>`
+          ).join('');
+        }
+      } catch (_) {
+        sel.innerHTML = `<option value="latest">${FALLBACK_DAILY.date} · 範例日報 (${FALLBACK_DAILY.words.length}字)</option>`;
+      }
+    }
+
+    function roleStyle(role) {
+      if (role.includes('字首')) return 'bg-sky-100 text-sky-900 border-sky-300';
+      if (role.includes('字尾')) return 'bg-rose-100 text-rose-900 border-rose-300';
+      return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightVocabInText(text, words) {
+      if (!words || !words.length) return text;
+      const sorted = [...words].sort((a, b) => b.en.length - a.en.length);
+      const pattern = new RegExp(`\\b(${sorted.map(w => escapeRegExp(w.en)).join('|')})\\b`, 'gi');
+      return text.replace(pattern, (match) => {
+        const found = words.find(w => w.en.toLowerCase() === match.toLowerCase());
+        const key = found ? found.en : match;
+        return `<button type="button" data-word-key="${key.replace(/"/g, '&quot;')}" class="article-word-hit inline-block px-1.5 py-0 mx-0.5 rounded-lg bg-yellow-200 hover:bg-emerald-200 text-amber-950 font-extrabold border border-yellow-400 cursor-pointer transition">${match}</button>`;
+      });
+    }
+
+    function openWordModal(word) {
+      if (!word) return;
+      const examBadges = (word.exam || []).map(tag =>
+        `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${tag === 'TOEFL' ? 'bg-sky-100 text-sky-800 border border-sky-300' : 'bg-purple-100 text-purple-800 border border-purple-300'}">${tag}</span>`
+      ).join('');
+      const partsHtml = (word.breakdown || []).map(p =>
+        `<div class="px-2.5 py-1.5 rounded-xl border text-xs ${roleStyle(p.role || '字根')}">
+          <span class="font-black">${p.part}</span> <span class="opacity-70 text-[10px]">${p.role}</span>
+          <div class="text-[11px] font-medium">${p.meaning}</div>
+        </div>`
+      ).join('');
+      document.getElementById('word-modal-body').innerHTML = `
+        <div class="pr-8">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h4 class="text-2xl font-black text-amber-950">${word.en}</h4>
+            <button type="button" id="modal-speak-word" class="w-8 h-8 rounded-xl bg-yellow-200 hover:bg-yellow-300 text-sm">🔊</button>
+            ${examBadges}
+          </div>
+          <div class="text-xs text-amber-800/80 font-medium mt-0.5">${word.phonetic || ''} · <span class="font-bold">${word.pos || ''}</span></div>
+        </div>
+        <div class="text-base font-extrabold text-emerald-800">${word.zh}</div>
+        <div class="flex flex-wrap gap-1.5">${partsHtml}</div>
+        ${word.memory ? `<div class="text-xs font-medium text-amber-900 bg-yellow-100 border border-yellow-300 rounded-xl px-3 py-2">💡 ${word.memory}</div>` : ''}
+        ${word.example ? `<div class="text-xs text-stone-700 pt-2 border-t border-yellow-200 space-y-1"><p class="font-medium">${word.example}</p><p class="text-amber-800/85">${word.exampleZh || ''}</p></div>` : ''}`;
+      document.getElementById('modal-speak-word').onclick = () => speakText(word.en);
+      const modal = document.getElementById('word-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderFactCheck(d) {
+      const box = document.getElementById('article-factcheck-box');
+      const fc = d.factCheck;
+      const sources = Array.isArray(d.sources) ? d.sources : [];
+      if (!fc && !sources.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const cov = document.getElementById('factcheck-coverage-badge');
+      if (fc) {
+        cov.textContent = `${fc.targetWordsMatched ?? d.words.length}/${fc.targetWordsTotal ?? d.words.length} 字已嵌入`;
+        const warn = Array.isArray(fc.ungroundedNumbersFound) && fc.ungroundedNumbersFound.length
+          ? `（偵測到需留意數字：${fc.ungroundedNumbersFound.join(', ')}）` : '';
+        document.getElementById('factcheck-disclaimer').textContent = (fc.disclaimer || '') + warn;
+      }
+      const sBox = document.getElementById('factcheck-sources');
+      sBox.innerHTML = sources.map(s =>
+        `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white hover:bg-yellow-100 border border-yellow-300 text-amber-900 font-bold transition">🔗 ${s.name}: ${s.title}</a>`
+      ).join('');
+    }
+
+    function renderWritingWorkshop(d) {
+      const sec = document.getElementById('daily-writing-section');
+      const ww = d.writingWorkshop;
+      if (!ww) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+
+      document.getElementById('writing-patterns-list').innerHTML = (ww.patterns || []).map(p => `
+        <div class="bg-white/90 border-2 border-yellow-300 rounded-2xl p-4 space-y-1.5">
+          <div class="text-xs font-extrabold text-amber-700">${p.name}</div>
+          <div class="text-xs font-black text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 font-mono">${p.template}</div>
+          <p class="text-xs text-stone-700 leading-relaxed"><span class="font-bold text-amber-900">文中原句：</span>${p.fromArticle || ''}</p>
+          <p class="text-xs text-stone-800 leading-relaxed"><span class="font-bold text-emerald-800">替換例句：</span>${p.example || ''}</p>
+          ${p.tip ? `<p class="text-[11px] font-medium text-amber-800/85">💡 ${p.tip}</p>` : ''}
+        </div>`).join('');
+
+      document.getElementById('writing-upgrades-list').innerHTML = (ww.upgrades || []).map(u => `
+        <div class="bg-white/90 border-2 border-yellow-300 rounded-2xl p-3 space-y-1">
+          <div class="text-xs text-stone-400 line-through font-bold">${u.basic}</div>
+          <div class="text-sm font-black text-emerald-800">➔ ${u.advanced}</div>
+          <div class="text-[11px] text-amber-800/85 font-medium">${u.note || ''}</div>
+        </div>`).join('');
+
+      const mp = ww.miniPrompt;
+      if (mp) {
+        document.getElementById('writing-mini-prompt').textContent = mp.prompt || '';
+        const targets = mp.targetWords || [];
+        const sampleEl = document.getElementById('writing-sample-answer');
+        sampleEl.textContent = `參考範句：${mp.sampleAnswer || ''}`;
+        sampleEl.classList.add('hidden');
+        document.getElementById('toggle-sample-btn').textContent = '顯示參考範句';
+        const inp = document.getElementById('writing-mini-input');
+        inp.value = '';
+
+        const updateChips = () => {
+          const val = inp.value.toLowerCase();
+          let hit = 0;
+          document.getElementById('writing-target-chips').innerHTML = targets.map(t => {
+            const ok = new RegExp(`\\b${escapeRegExp(t.toLowerCase())}\\b`, 'i').test(val);
+            if (ok) hit++;
+            return `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${ok ? 'bg-emerald-200 text-emerald-950 border-emerald-500' : 'bg-white text-amber-900 border-yellow-400'}">${ok ? '✓ ' : ''}${t}</span>`;
+          }).join('');
+          document.getElementById('writing-check-status').textContent = `已使用 ${hit} / ${targets.length} 個目標字`;
+        };
+        inp.oninput = updateChips;
+        updateChips();
+
+        document.getElementById('toggle-sample-btn').onclick = () => {
+          const isHidden = sampleEl.classList.toggle('hidden');
+          document.getElementById('toggle-sample-btn').textContent = isHidden ? '顯示參考範句' : '隱藏參考範句';
+        };
+      }
+    }
+
+    function renderArticle(d) {
+      const sec = document.getElementById('daily-article-section');
+      const art = d.article;
+      if (!art || !Array.isArray(art.paragraphs) || !art.paragraphs.length) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      const wc = art.wordCount || art.paragraphs.reduce((acc, p) => acc + (p.en || '').split(/\s+/).filter(Boolean).length, 0);
+      document.getElementById('article-meta-badge').textContent = `${wc} 字 · 約 ${art.estimatedMinutes || 3} 分鐘`;
+      document.getElementById('article-headline').textContent = art.headline || '';
+      document.getElementById('article-headline-zh').textContent = art.headlineZh || '';
+      document.getElementById('article-headline-zh').classList.toggle('hidden', !state.showBilingual);
+      document.getElementById('toggle-bilingual-btn').textContent = state.showBilingual ? '隱藏中文對照' : '顯示中文對照';
+
+      const pBox = document.getElementById('article-paragraphs');
+      pBox.innerHTML = art.paragraphs.map(p => `
+        <div class="space-y-1.5">
+          <p class="leading-relaxed">${highlightVocabInText(p.en || '', d.words)}</p>
+          ${state.showBilingual && p.zh ? `<p class="text-sm text-amber-900/85 bg-yellow-100/60 border-l-4 border-yellow-400 pl-3 py-1.5 rounded-r-xl">${p.zh}</p>` : ''}
+        </div>`).join('');
+
+      pBox.querySelectorAll('.article-word-hit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = d.words.find(x => x.en.toLowerCase() === btn.dataset.wordKey.toLowerCase());
+          openWordModal(w);
+        });
+      });
+
+      document.getElementById('article-speak-btn').onclick = () => {
+        const fullText = art.paragraphs.map(p => p.en).join(' ');
+        speakText(fullText);
+      };
+
+      const rcSec = document.getElementById('article-rc-section');
+      const rcList = document.getElementById('article-rc-list');
+      if (Array.isArray(art.questions) && art.questions.length) {
+        rcSec.classList.remove('hidden');
+        rcList.innerHTML = art.questions.map((q, qi) => `
+          <div class="bg-white/90 border-2 border-yellow-300 rounded-2xl p-4 space-y-2.5" data-rc-idx="${qi}">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${q.type || '閱讀題'}</span>
+              <span class="text-xs font-extrabold text-amber-700">Q${qi + 1}</span>
+            </div>
+            <p class="text-sm font-bold text-amber-950">${q.question}</p>
+            <div class="grid grid-cols-1 gap-1.5">
+              ${q.options.map((opt, oi) => `
+                <button type="button" data-qi="${qi}" data-oi="${oi}" class="rc-opt-btn text-left px-3 py-2 rounded-xl border border-yellow-300 bg-amber-50/40 hover:bg-yellow-100 text-xs sm:text-sm font-medium text-stone-800 transition">
+                  <span class="font-black mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}
+                </button>`).join('')}
+            </div>
+            <div id="rc-exp-${qi}" class="hidden text-xs font-bold rounded-xl p-2.5"></div>
+          </div>`).join('');
+
+        rcList.querySelectorAll('.rc-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            const q = art.questions[qi];
+            const ok = oi === q.answer;
+            const exp = document.getElementById(`rc-exp-${qi}`);
+            const parent = btn.closest('[data-rc-idx]');
+            parent.querySelectorAll('.rc-opt-btn').forEach(b => {
+              const bi = Number(b.dataset.oi);
+              b.classList.remove('border-emerald-500', 'bg-emerald-100', 'border-rose-400', 'bg-rose-100');
+              if (bi === q.answer) b.classList.add('border-emerald-500', 'bg-emerald-100');
+              else if (bi === oi && !ok) b.classList.add('border-rose-400', 'bg-rose-100');
+            });
+            exp.className = `text-xs font-bold rounded-xl p-2.5 ${ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`;
+            exp.textContent = (ok ? '✅ 答對！' : `❌ 正解是 ${String.fromCharCode(65 + q.answer)}。`) + (q.explanation || '');
+            exp.classList.remove('hidden');
+            playTone(ok ? 660 : 220, 0.14, ok ? 'triangle' : 'sawtooth');
+          });
+        });
+      } else {
+        rcSec.classList.add('hidden');
+      }
+    }
+
+    function renderDaily() {
+      const d = state.daily;
+      document.getElementById('daily-date-badge').textContent = d.date;
+      document.getElementById('daily-source-badge').textContent = d.source || '國際新聞精選';
+      document.getElementById('daily-title').textContent = d.title || '今日單字日報';
+      document.getElementById('daily-count-badge').textContent = `${d.words.length} 個核心難字`;
+      document.getElementById('battle-word-count').textContent = d.words.length;
+      renderArticle(d);
+      renderFactCheck(d);
+      renderWritingWorkshop(d);
+
+      const filtered = state.examFilter === 'ALL'
+        ? d.words
+        : d.words.filter(w => (w.exam || []).includes(state.examFilter));
+
+      const grid = document.getElementById('daily-cards-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full naiwa-card rounded-2xl p-8 text-center text-sm font-bold text-amber-800">目前篩選條件沒有單字，切換回「全部」查看。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const examBadges = (w.exam || []).map(tag =>
+          `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${tag === 'TOEFL' ? 'bg-sky-100 text-sky-800 border border-sky-300' : 'bg-purple-100 text-purple-800 border border-purple-300'}">${tag}</span>`
+        ).join('');
+        const partsHtml = (w.breakdown || []).map(p =>
+          `<div class="px-2.5 py-1.5 rounded-xl border text-xs ${roleStyle(p.role || '字根')}">
+            <span class="font-black">${p.part}</span>
+            <span class="opacity-70 text-[10px] ml-1">${p.role}</span>
+            <div class="text-[11px] font-medium">${p.meaning}</div>
+          </div>`
+        ).join('');
+        const synHtml = (w.synonyms || []).map(s =>
+          `<span class="px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-900 text-[11px] font-bold">${s}</span>`
+        ).join('');
+        return `
+          <article class="naiwa-card rounded-3xl p-5 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-2xl font-black tracking-tight text-amber-950">${w.en}</h3>
+                  <button type="button" data-speak="${w.en.replace(/"/g, '&quot;')}" class="speak-btn w-8 h-8 rounded-xl bg-yellow-200 hover:bg-yellow-300 text-sm transition" title="聽發音">🔊</button>
+                </div>
+                <div class="text-xs text-amber-800/80 font-medium mt-0.5">${w.phonetic || ''} · <span class="font-bold">${w.pos || ''}</span></div>
+              </div>
+              <div class="flex flex-wrap justify-end gap-1">${examBadges}<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-yellow-200 text-amber-950">${w.level || 'C1'}</span></div>
+            </div>
+
+            <div class="text-base font-extrabold text-emerald-800">${w.zh}</div>
+
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold text-amber-800">🧩 字根拆解</div>
+              <div class="flex flex-wrap gap-1.5">${partsHtml}</div>
+            </div>
+
+            ${w.memory ? `<div class="text-xs font-medium text-amber-900 bg-yellow-100/70 border border-yellow-300 rounded-xl px-3 py-2">💡 ${w.memory}</div>` : ''}
+
+            ${synHtml ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-bold text-amber-700">同義：</span>${synHtml}</div>` : ''}
+
+            <div class="mt-auto pt-2.5 border-t border-yellow-200 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs sm:text-sm font-medium text-stone-800 leading-relaxed">${w.example || ''}</p>
+                ${w.example ? `<button type="button" data-speak="${w.example.replace(/"/g, '&quot;')}" class="speak-btn shrink-0 px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[11px] font-bold">朗讀</button>` : ''}
+              </div>
+              <p class="text-xs text-amber-800/85">${w.exampleZh || ''}</p>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.speak-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakText(btn.dataset.speak));
+      });
+    }
+
+    function switchTab(tab) {
+      const isDaily = tab === 'daily';
+      document.getElementById('panel-daily').classList.toggle('hidden', !isDaily);
+      document.getElementById('panel-battle').classList.toggle('hidden', isDaily);
+      document.getElementById('tab-daily-btn').className = isDaily
+        ? 'px-4 py-2 rounded-2xl text-sm font-extrabold bg-yellow-400 text-amber-950 border-2 border-amber-700/20 shadow-sm transition'
+        : 'px-4 py-2 rounded-2xl text-sm font-extrabold bg-white/80 hover:bg-yellow-100 text-amber-900 border-2 border-yellow-300 transition';
+      document.getElementById('tab-battle-btn').className = !isDaily
+        ? 'px-4 py-2 rounded-2xl text-sm font-extrabold bg-yellow-400 text-amber-950 border-2 border-amber-700/20 shadow-sm transition'
+        : 'px-4 py-2 rounded-2xl text-sm font-extrabold bg-white/80 hover:bg-yellow-100 text-amber-900 border-2 border-yellow-300 transition';
+      if (isDaily) stopTimers();
+    }
+
+    function stopTimers() {
+      if (state.game && state.game.chargeTimerId) {
+        clearInterval(state.game.chargeTimerId);
+        state.game.chargeTimerId = null;
+      }
+    }
+
+    function startBattle(mode) {
+      const pool = shuffle(state.daily.words);
+      if (!pool.length) return;
+      state.lastMode = mode;
+      const bossMax = Math.max(300, Math.round(pool.length * 60));
+      const playerMax = Math.max(3, Math.ceil(pool.length * 0.45)) * 100;
+      state.game = {
+        mode,
+        pool,
+        index: 0,
+        score: 0,
+        combo: 0,
+        maxCombo: 0,
+        wrongWords: [],
+        locked: false,
+        revivePaused: false,
+        reviveTargetWord: null,
+        lastWrongWord: null,
+        playerHp: playerMax,
+        playerMaxHp: playerMax,
+        bossHp: bossMax,
+        bossMaxHp: bossMax,
+        bossPhase: 1,
+        bossDefeated: false,
+        shieldCharges: 1,
+        shieldActive: false,
+        frenzyCharges: 1,
+        frenzyActive: false,
+        chargeMs: 0,
+        chargeMaxMs: 8000,
+        chargeTimerId: null
+      };
+
+      document.getElementById('battle-setup').classList.add('hidden');
+      document.getElementById('battle-result').classList.add('hidden');
+      document.getElementById('battle-active').classList.remove('hidden');
+      document.getElementById('battle-arena').classList.remove('arena-phase2');
+      document.getElementById('battle-status-text').textContent = '準備開戰！快答搶先暴擊！';
+      closeReviveModal();
+      updateBattleUI();
+      renderQuestion();
+      startChargeTimer();
+    }
+
+    function startChargeTimer() {
+      stopTimers();
+      state.game.chargeMs = 0;
+      state.game.chargeTimerId = setInterval(() => {
+        const g = state.game;
+        if (!g || g.locked || g.revivePaused) return;
+        g.chargeMs += 100;
+        const remain = Math.max(0, g.chargeMaxMs - g.chargeMs);
+        const pct = Math.round((remain / g.chargeMaxMs) * 100);
+        document.getElementById('timer-bar').style.width = `${pct}%`;
+        document.getElementById('timer-text').textContent = `${(remain / 1000).toFixed(1)}s`;
+        if (remain <= 0) {
+          g.lastWrongWord = g.pool[g.index];
+          handleAnswer(false, g.pool[g.index], '⏱️ 時間到！魔王搶先反擊！');
+        }
+      }, 100);
+    }
+
+    function updateBattleUI() {
+      const g = state.game;
+      if (!g) return;
+      const pName = document.getElementById('player-name-input').value.trim() || '挑戰者';
+      document.getElementById('arena-player-name').textContent = `${pName}的奶蛙`;
+      document.getElementById('arena-boss-name').textContent = g.bossPhase === 2 ? '🔥 狂暴魔王奶蛙 (P2)' : '突變魔王奶蛙';
+      document.getElementById('hud-progress').textContent = `${Math.min(g.index + 1, g.pool.length)} / ${g.pool.length}`;
+      document.getElementById('hud-combo').textContent = `${g.combo} 🔥`;
+      document.getElementById('hud-score').textContent = g.score;
+      document.getElementById('arena-player-hp-text').textContent = `${g.playerHp} / ${g.playerMaxHp}`;
+      document.getElementById('arena-boss-hp-text').textContent = `${g.bossHp} / ${g.bossMaxHp}`;
+      document.getElementById('arena-player-hp-bar').style.width = `${Math.round((g.playerHp / g.playerMaxHp) * 100)}%`;
+      const bBar = document.getElementById('arena-boss-hp-bar');
+      bBar.style.width = `${Math.round((g.bossHp / g.bossMaxHp) * 100)}%`;
+      bBar.className = g.bossPhase === 2
+        ? 'h-full bg-gradient-to-r from-red-600 via-orange-500 to-rose-600 transition-all duration-300 ml-auto'
+        : 'h-full bg-gradient-to-r from-rose-600 to-purple-600 transition-all duration-300 ml-auto';
+
+      const pKo = g.playerHp <= 0;
+      const bKo = g.bossDefeated || (g.bossPhase === 2 && g.bossHp <= 0);
+      const pFrog = document.getElementById('player-frog-sprite');
+      const bFrog = document.getElementById('boss-frog-sprite');
+      pFrog.classList.toggle('player-ko', pKo);
+      pFrog.classList.toggle('shield-ring', g.shieldActive && !pKo);
+      pFrog.classList.toggle('frog-bob', !pKo);
+      bFrog.classList.toggle('boss-ko', bKo);
+      bFrog.classList.toggle('boss-phase2-aura', g.bossPhase === 2 && !bKo);
+      bFrog.classList.toggle('frog-bob', !bKo);
+      document.getElementById('player-eyes-normal').classList.toggle('hidden', pKo);
+      document.getElementById('player-eyes-ko').classList.toggle('hidden', !pKo);
+      document.getElementById('boss-eyes-normal').classList.toggle('hidden', bKo);
+      document.getElementById('boss-eyes-ko').classList.toggle('hidden', !bKo);
+      document.getElementById('boss-crown').setAttribute('fill', g.bossPhase === 2 ? '#ef4444' : '#facc15');
+
+      document.getElementById('skill-shield-count').textContent = `(${g.shieldCharges})`;
+      document.getElementById('skill-frenzy-count').textContent = `(${g.frenzyCharges})`;
+      document.getElementById('skill-shield-btn').disabled = g.shieldCharges <= 0 || g.shieldActive;
+      document.getElementById('skill-frenzy-btn').disabled = g.frenzyCharges <= 0 || g.frenzyActive;
+    }
+
+    function renderQuestion() {
+      const g = state.game;
+      if (g.index >= g.pool.length) {
+        finishBattle();
+        return;
+      }
+      g.locked = false;
+      g.chargeMs = 0;
+      const w = g.pool[g.index];
+      document.getElementById('q-feedback').classList.add('hidden');
+      document.getElementById('q-exam-tags').textContent = (w.exam || []).join(' / ');
+      document.getElementById('q-pos').textContent = w.pos || '';
+      const speakBtn = document.getElementById('q-speak-btn');
+      speakBtn.onclick = () => speakText(w.en);
+
+      const qOpts = document.getElementById('quiz-options');
+      const sForm = document.getElementById('spelling-form');
+
+      if (g.mode === 'quiz') {
+        document.getElementById('q-prompt').textContent = w.en;
+        document.getElementById('q-subhint').textContent = w.phonetic || '';
+        speakBtn.classList.remove('hidden');
+        qOpts.classList.remove('hidden');
+        sForm.classList.add('hidden');
+
+        const distractors = shuffle(state.daily.words.filter(x => x.en !== w.en)).slice(0, 3);
+        const options = shuffle([w, ...distractors]);
+        qOpts.innerHTML = options.map(opt =>
+          `<button type="button" data-en="${opt.en}" class="opt-btn text-left px-4 py-3.5 rounded-2xl border-2 border-yellow-300 bg-white hover:border-emerald-500 hover:bg-emerald-50 font-bold text-sm text-amber-950 transition">${opt.zh}</button>`
+        ).join('');
+        qOpts.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (g.locked || g.revivePaused) return;
+            const ok = btn.dataset.en === w.en;
+            if (!ok) g.lastWrongWord = w;
+            handleAnswer(ok, w, ok ? `✅ 答對！${w.en} = ${w.zh}` : `❌ 正確答案：${w.zh}`);
+          });
+        });
+      } else {
+        document.getElementById('q-prompt').textContent = w.zh;
+        document.getElementById('q-subhint').textContent = `首字母：${w.en[0].toUpperCase()}（共 ${w.en.length} 個字母）`;
+        speakBtn.classList.add('hidden');
+        qOpts.classList.add('hidden');
+        sForm.classList.remove('hidden');
+        const inp = document.getElementById('spelling-input');
+        inp.value = '';
+        setTimeout(() => inp.focus(), 50);
+        document.getElementById('spelling-hint-btn').onclick = () => {
+          const hint = (w.breakdown || []).map(p => `${p.part}(${p.meaning})`).join(' + ');
+          document.getElementById('q-subhint').textContent = hint || `首字母：${w.en[0]}`;
+        };
+      }
+      updateBattleUI();
+    }
+
+    function handleAnswer(isCorrect, word, feedbackMsg) {
+      const g = state.game;
+      g.locked = true;
+      const pFrog = document.getElementById('player-frog-sprite');
+      const bFrog = document.getElementById('boss-frog-sprite');
+      const pDmg = document.getElementById('player-dmg-float');
+      const bDmg = document.getElementById('boss-dmg-float');
+      const status = document.getElementById('battle-status-text');
+      const fb = document.getElementById('q-feedback');
+
+      pFrog.classList.remove('frog-attack-right', 'animate-shake');
+      bFrog.classList.remove('frog-attack-left', 'animate-shake');
+      void pFrog.offsetWidth;
+
+      if (isCorrect) {
+        g.combo += 1;
+        g.maxCombo = Math.max(g.maxCombo, g.combo);
+        const fast = g.chargeMs < g.chargeMaxMs * 0.45;
+        let dmg = g.mode === 'spelling' ? 130 : 100;
+        if (fast) dmg += 30;
+        if (g.combo >= 3) dmg += 20;
+        if (g.frenzyActive) { dmg *= 2; g.frenzyActive = false; }
+        g.score += 100 + g.combo * 20;
+        g.bossHp = Math.max(0, g.bossHp - dmg);
+        if (g.combo % 3 === 0) {
+          g.shieldCharges = Math.min(3, g.shieldCharges + 1);
+          g.frenzyCharges = Math.min(3, g.frenzyCharges + 1);
+        }
+        pFrog.classList.add('frog-attack-right');
+        bFrog.classList.add('animate-shake');
+        bDmg.innerHTML = `<span class="float-dmg inline-block text-sm font-black text-rose-600">-${dmg}</span>`;
+        status.textContent = `💥 命中魔王 -${dmg} HP！`;
+        playTone(587, 0.12, 'triangle');
+        playTone(880, 0.16, 'triangle', 0.08);
+        fb.className = 'rounded-2xl p-3 text-sm font-bold text-center bg-emerald-100 text-emerald-900 border-2 border-emerald-300';
+      } else {
+        g.combo = 0;
+        if (!g.wrongWords.some(x => x.en === word.en)) g.wrongWords.push(word);
+        g.frenzyActive = false;
+        if (g.shieldActive) {
+          g.shieldActive = false;
+          pDmg.innerHTML = `<span class="float-dmg inline-block text-sm font-black text-sky-600">🛡️ 擋下!</span>`;
+          status.textContent = '🛡️ 護盾成功擋下魔王反擊！';
+        } else {
+          g.playerHp = Math.max(0, g.playerHp - 100);
+          bFrog.classList.add('frog-attack-left');
+          pFrog.classList.add('animate-shake');
+          pDmg.innerHTML = `<span class="float-dmg inline-block text-sm font-black text-purple-700">-100</span>`;
+          status.textContent = '💥 被魔王奶蛙反擊了！';
+        }
+        playTone(220, 0.2, 'sawtooth');
+        fb.className = 'rounded-2xl p-3 text-sm font-bold text-center bg-rose-100 text-rose-900 border-2 border-rose-300';
+      }
+
+      fb.textContent = feedbackMsg;
+      fb.classList.remove('hidden');
+
+      // Boss Phase 2 transition
+      if (isCorrect && g.bossHp <= 0) {
+        if (g.bossPhase === 1) {
+          g.bossPhase = 2;
+          g.bossMaxHp = Math.max(400, Math.round(g.pool.length * 70));
+          g.bossHp = g.bossMaxHp;
+          g.chargeMaxMs = 6000;
+          document.getElementById('battle-arena').classList.add('arena-phase2');
+          status.textContent = '🔥 魔王進入第二階段「狂暴型態」！限時縮短為 6 秒！';
+          showToast('🔥 魔王開啟第二階段！限時縮短為 6 秒！', true);
+        } else {
+          g.bossDefeated = true;
+          status.textContent = '🎉 狂暴魔王奶蛙被徹底擊倒！';
+        }
+      }
+
+      updateBattleUI();
+
+      if (!isCorrect && g.playerHp <= 0) {
+        openReviveModal();
+        return;
+      }
+
+      setTimeout(() => {
+        if (!state.game || state.game.revivePaused) return;
+        g.index += 1;
+        renderQuestion();
+      }, 950);
+    }
+
+    function openReviveModal() {
+      const g = state.game;
+      g.revivePaused = true;
+      const w = g.lastWrongWord || g.pool[Math.min(g.index, g.pool.length - 1)] || state.daily.words[0];
+      g.reviveTargetWord = w;
+      document.getElementById('revive-word-en').textContent = w.en;
+      document.getElementById('revive-word-zh').textContent = w.zh;
+      document.getElementById('revive-input').value = '';
+      document.getElementById('revive-error').textContent = '';
+      const modal = document.getElementById('revive-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('revive-input').focus(), 60);
+    }
+
+    function closeReviveModal() {
+      if (state.game) state.game.revivePaused = false;
+      const modal = document.getElementById('revive-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function finishBattle() {
+      stopTimers();
+      const g = state.game;
+      const total = g.pool.length;
+      const correct = total - g.wrongWords.length;
+      const acc = Math.round((correct / total) * 100);
+      document.getElementById('battle-active').classList.add('hidden');
+      document.getElementById('battle-result').classList.remove('hidden');
+      document.getElementById('res-title').textContent = g.bossDefeated ? '🏆 徹底擊敗狂暴魔王！' : '🎉 本輪挑戰完成！';
+      document.getElementById('res-score').textContent = g.score;
+      document.getElementById('res-acc').textContent = `${acc}%`;
+      document.getElementById('res-combo').textContent = g.maxCombo;
+
+      const wrongBox = document.getElementById('res-wrong-box');
+      if (g.wrongWords.length) {
+        wrongBox.classList.remove('hidden');
+        document.getElementById('res-wrong-list').innerHTML = g.wrongWords.map(w =>
+          `<li><span class="font-black">${w.en}</span> — ${w.zh}</li>`
+        ).join('');
+      } else {
+        wrongBox.classList.add('hidden');
+      }
+      if (typeof confetti === 'function' && acc >= 60) {
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      }
+    }
+
+    // Event bindings
+        document.getElementById('tab-daily-btn').addEventListener('click', () => switchTab('daily'));
+    document.getElementById('toggle-bilingual-btn').addEventListener('click', () => {
+      state.showBilingual = !state.showBilingual;
+      renderArticle(state.daily);
+    });
+    document.getElementById('word-modal-close').addEventListener('click', () => {
+      const m = document.getElementById('word-detail-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('word-detail-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'word-detail-modal') {
+        e.target.classList.add('hidden'); e.target.classList.remove('flex');
+      }
+    });
+    document.getElementById('tab-battle-btn').addEventListener('click', () => switchTab('battle'));
+    document.getElementById('daily-to-battle-btn').addEventListener('click', () => switchTab('battle'));
+    document.getElementById('archive-select').addEventListener('change', (e) => loadDailyData(e.target.value));
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+    });
+
+    document.querySelectorAll('.exam-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.examFilter = btn.dataset.exam;
+        document.querySelectorAll('.exam-filter-btn').forEach(b => {
+          b.className = b.dataset.exam === state.examFilter
+            ? 'exam-filter-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-amber-800 text-yellow-50 transition'
+            : 'exam-filter-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-white border border-yellow-300 text-amber-900 hover:bg-yellow-100 transition';
+        });
+        renderDaily();
+      });
+    });
+
+    document.getElementById('start-quiz-btn').addEventListener('click', () => startBattle('quiz'));
+    document.getElementById('start-spelling-btn').addEventListener('click', () => startBattle('spelling'));
+    document.getElementById('quit-battle-btn').addEventListener('click', () => {
+      stopTimers();
+      document.getElementById('battle-active').classList.add('hidden');
+      document.getElementById('battle-setup').classList.remove('hidden');
+    });
+    document.getElementById('res-retry-btn').addEventListener('click', () => startBattle(state.lastMode));
+    document.getElementById('res-daily-btn').addEventListener('click', () => switchTab('daily'));
+
+    document.getElementById('spelling-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const g = state.game;
+      if (!g || g.locked || g.revivePaused) return;
+      const w = g.pool[g.index];
+      const val = document.getElementById('spelling-input').value.trim().toLowerCase();
+      if (!val) return;
+      const ok = val === w.en.toLowerCase();
+      if (!ok) g.lastWrongWord = w;
+      handleAnswer(ok, w, ok ? `✅ 拼字正確！${w.en}` : `❌ 正確拼法：${w.en}`);
+    });
+
+    document.getElementById('skill-shield-btn').addEventListener('click', () => {
+      const g = state.game;
+      if (!g || g.shieldCharges <= 0 || g.shieldActive) return;
+      g.shieldCharges -= 1;
+      g.shieldActive = true;
+      showToast('🛡️ 鐵壁護盾已啟動！');
+      updateBattleUI();
+    });
+
+    document.getElementById('skill-frenzy-btn').addEventListener('click', () => {
+      const g = state.game;
+      if (!g || g.frenzyCharges <= 0 || g.frenzyActive) return;
+      g.frenzyCharges -= 1;
+      g.frenzyActive = true;
+      showToast('⚡ 下一題攻擊傷害 ×2！');
+      updateBattleUI();
+    });
+
+    document.getElementById('revive-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const g = state.game;
+      const target = g.reviveTargetWord.en.toLowerCase();
+      const val = document.getElementById('revive-input').value.trim().toLowerCase();
+      if (val === target) {
+        g.playerHp = Math.max(100, Math.round(g.playerMaxHp * 0.5));
+        g.shieldActive = true;
+        closeReviveModal();
+        showToast('✨ 復活成功！恢復 50% 血量並獲得護盾！');
+        g.index += 1;
+        renderQuestion();
+      } else {
+        document.getElementById('revive-error').textContent = `拼錯囉，請完整打出「${target}」`;
+      }
+    });
+
+    document.getElementById('revive-restart-btn').addEventListener('click', () => {
+      closeReviveModal();
+      startBattle(state.lastMode);
+    });
+
+    // Boot
+    renderDaily();
+    loadArchive();
+    loadDailyData('latest');
+  </script>
+</body>
+</html>

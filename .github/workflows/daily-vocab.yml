@@ -21,18 +21,23 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate daily TOEFL/IELTS vocab JSON
+      - name: Install edge-tts for Podcast-quality audio
+        run: pip install --no-cache-dir edge-tts
+
+      - name: Generate daily TOEFL/IELTS vocab JSON & audio
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WORDS_PER_DAY: "12"
           GEMINI_MODEL: "gemini-3.5-flash-lite"
+          TTS_VOICE: "en-US-AndrewMultilingualNeural"
+          TTS_RATE: "-4%"
         run: python3 scripts/generate_daily.py
 
       - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/archive.json data/daily/
+          git add data/latest.json data/archive.json data/daily/ data/audio/
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

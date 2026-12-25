@@ -179,6 +179,47 @@ def update_archive(daily: dict) -> None:
     archive_path.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+AUDIO_DIR = DATA_DIR / "audio"
+TTS_VOICE = os.getenv("TTS_VOICE", "en-US-AndrewMultilingualNeural")
+TTS_RATE = os.getenv("TTS_RATE", "-4%")
+
+
+def generate_podcast_audio(data: dict, today: str) -> str:
+    """Generate studio-quality neural MP3 for the daily article using free edge-tts."""
+    paragraphs = data.get("article", {}).get("paragraphs", [])
+    if not paragraphs:
+        return ""
+    title = (data.get("article", {}).get("title") or data.get("title") or "").strip()
+    parts = [title] if title else []
+    for p in paragraphs:
+        en = (p.get("en") or "").strip()
+        if en:
+            parts.append(en)
+    script_text = "\n\n".join(parts)
+    if not script_text:
+        return ""
+
+    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    dated_mp3 = AUDIO_DIR / f"{today}.mp3"
+    latest_mp3 = AUDIO_DIR / "latest.mp3"
+
+    try:
+        import asyncio
+        import edge_tts
+
+        async def _synth():
+            communicate = edge_tts.Communicate(script_text, TTS_VOICE, rate=TTS_RATE)
+            await communicate.save(str(dated_mp3))
+
+        asyncio.run(_synth())
+        latest_mp3.write_bytes(dated_mp3.read_bytes())
+        print(f"Generated podcast audio: {dated_mp3} ({dated_mp3.stat().st_size} bytes, voice={TTS_VOICE})")
+        return f"data/audio/{today}.mp3"
+    except Exception as e:
+        print(f"WARN: edge-tts audio generation skipped: {e}")
+        return ""
+
+
 def main() -> None:
     tz = datetime.timezone(datetime.timedelta(hours=8))
     today = datetime.datetime.now(tz).strftime("%Y-%m-%d")
@@ -204,6 +245,10 @@ def main() -> None:
     data["sources"] = [{"name": it["name"], "title": it["title"], "url": it["url"]} for it in rss_items[:4]]
     data["factCheck"] = report
     data["article"]["wordCount"] = len(" ".join(p.get("en", "") for p in data["article"]["paragraphs"]).split())
+
+    audio_rel_url = generate_podcast_audio(data, today)
+    if audio_rel_url:
+        data["article"]["audioUrl"] = audio_rel_url
 
     daily_path = DAILY_DIR / f"{today}.json"
     daily_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

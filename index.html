@@ -533,14 +533,116 @@
       } catch (_) {}
     }
 
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US';
-      u.rate = 0.94;
-      window.speechSynthesis.speak(u);
-    }
+// === 升級版自然語音朗讀：單字優先播字典真人 MP3，長文智慧挑選自然語音並分段朗讀 ===
+const _dictAudioCache = new Map();
+let _activeAudio = null;
+let _bestEnVoice = null;
+let _speakSeq = 0;
+
+function pickBestEnglishVoice() {
+if (!('speechSynthesis' in window)) return null;
+const voices = window.speechSynthesis.getVoices() || [];
+const enVoices = voices.filter(v => /^en[-_]/i.test(v.lang));
+if (!enVoices.length) return null;
+const score = (v) => {
+const n = (v.name || '').toLowerCase();
+const l = (v.lang || '').toLowerCase();
+let sc = 0;
+if (l.startsWith('en-us')) sc += 20;
+else if (l.startsWith('en-gb')) sc += 14;
+if (n.includes('natural')) sc += 50;
+if (n.includes('online')) sc += 30;
+if (n.includes('aria') || n.includes('jenny') || n.includes('andrew') || n.includes('guy') || n.includes('samantha') || n.includes('ava') || n.includes('allison')) sc += 28;
+if (n.includes('google us english')) sc += 40;
+else if (n.includes('google')) sc += 22;
+if (n.includes('enhanced') || n.includes('premium')) sc += 25;
+if (!v.localService) sc += 8;
+return sc;
+};
+enVoices.sort((a, b) => score(b) - score(a));
+return enVoices[0];
+}
+
+if ('speechSynthesis' in window) {
+_bestEnVoice = pickBestEnglishVoice();
+window.speechSynthesis.onvoiceschanged = () => {
+_bestEnVoice = pickBestEnglishVoice();
+};
+}
+
+function stopAllSpeech() {
+_speakSeq++;
+if (_activeAudio) {
+try { _activeAudio.pause(); _activeAudio.currentTime = 0; } catch (_) {}
+_activeAudio = null;
+}
+if ('speechSynthesis' in window) {
+try { window.speechSynthesis.cancel(); } catch (_) {}
+}
+}
+
+async function fetchDictionaryAudioUrl(word) {
+const key = word.toLowerCase().trim();
+if (_dictAudioCache.has(key)) return _dictAudioCache.get(key);
+try {
+const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
+if (!res.ok) { _dictAudioCache.set(key, ''); return ''; }
+const data = await res.json();
+const phonetics = (data && data[0] && Array.isArray(data[0].phonetics)) ? data[0].phonetics : [];
+const urls = phonetics.map(p => p.audio).filter(Boolean);
+const preferred = urls.find(u => /-us\.mp3/i.test(u)) || urls.find(u => /-uk\.mp3/i.test(u)) || urls[0] || '';
+_dictAudioCache.set(key, preferred);
+return preferred;
+} catch (_) {
+_dictAudioCache.set(key, '');
+return '';
+}
+}
+
+function speakWithBestVoice(text, seqId) {
+if (!('speechSynthesis' in window)) return;
+if (!_bestEnVoice) _bestEnVoice = pickBestEnglishVoice();
+const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+if (!cleaned) return;
+const chunks = cleaned.length > 140
+? (cleaned.match(/[^.!?]+[.!?]*/g) || [cleaned]).map(s => s.trim()).filter(Boolean)
+: [cleaned];
+chunks.forEach((chunk) => {
+if (seqId !== _speakSeq) return;
+const u = new SpeechSynthesisUtterance(chunk);
+if (_bestEnVoice) {
+u.voice = _bestEnVoice;
+u.lang = _bestEnVoice.lang;
+} else {
+u.lang = 'en-US';
+}
+u.rate = chunks.length > 1 ? 0.96 : 0.90;
+u.pitch = 1.02;
+window.speechSynthesis.speak(u);
+});
+}
+
+async function speakText(text) {
+const cleaned = String(text || '').trim();
+if (!cleaned) return;
+stopAllSpeech();
+const mySeq = _speakSeq;
+if (/^[A-Za-z][A-Za-z'-]{0,38}$/.test(cleaned)) {
+const audioUrl = await fetchDictionaryAudioUrl(cleaned);
+if (mySeq !== _speakSeq) return;
+if (audioUrl) {
+try {
+const audio = new Audio(audioUrl);
+_activeAudio = audio;
+await audio.play();
+return;
+} catch (_) {
+_activeAudio = null;
+}
+}
+}
+if (mySeq === _speakSeq) speakWithBestVoice(cleaned, mySeq);
+}
 
     function showToast(msg, isErr = false) {
       const box = document.getElementById('toast-box');
@@ -752,10 +854,36 @@
         });
       });
 
-      document.getElementById('article-speak-btn').onclick = () => {
-        const fullText = art.paragraphs.map(p => p.en).join(' ');
-        speakText(fullText);
-      };
+    const artSpeakBtn = document.getElementById('article-speak-btn');
+const resetArtBtn = () => {
+if (artSpeakBtn) artSpeakBtn.textContent = art.audioUrl ? '🎙️ Podcast 朗讀' : '🔊 朗讀全文';
+};
+resetArtBtn();
+artSpeakBtn.onclick = async () => {
+if (_activeAudio && !_activeAudio.paused && _activeAudio.dataset && _activeAudio.dataset.role === 'article') {
+stopAllSpeech();
+resetArtBtn();
+return;
+}
+const fullText = art.paragraphs.map(p => p.en).join(' ');
+if (art.audioUrl) {
+stopAllSpeech();
+try {
+const audio = new Audio(`${art.audioUrl}?t=${Date.now()}`);
+audio.dataset.role = 'article';
+_activeAudio = audio;
+artSpeakBtn.textContent = '⏸️ 暫停朗讀';
+audio.onended = () => { _activeAudio = null; resetArtBtn(); };
+audio.onerror = () => { _activeAudio = null; resetArtBtn(); speakText(fullText); };
+await audio.play();
+return;
+} catch (_) {
+_activeAudio = null;
+resetArtBtn();
+}
+}
+speakText(fullText);
+};
 
       const rcSec = document.getElementById('article-rc-section');
       const rcList = document.getElementById('article-rc-list');

@@ -1,345 +1,111 @@
 {
-  "date": "2026-12-25",
-  "title": "全球假日局勢：停火協議、極端氣候與地緣政治博弈",
+  "date": "2026-12-26",
+  "title": "全球地緣政治與科技倫理的交織挑戰",
   "source": "主題改寫練習文（非原始新聞報導）",
   "article": {
-    "headline": "Geopolitical Tensions and Environmental Crises Shadow Holiday Festivities",
-    "headlineZh": "地緣政治緊張與環境危機籠罩假日慶典",
+    "headline": "Navigating Geopolitical Tensions and Technological Ethics in a Fragmented World",
+    "headlineZh": "在破碎的世界中導航地緣政治緊張局勢與科技倫理",
     "estimatedMinutes": 4,
     "paragraphs": [
       {
-        "en": "As communities around the world observed holiday traditions, a fragile truce emerged in Eastern Europe, providing a temporary respite for troops stationed near contested boundaries. Despite this precarious calm, frontline soldiers remain vigilant, bound by a constant combat alert as they anticipate potential escalations. The pontiff, reflecting on the solemnity of the season, offered prayers advocating for the preservation of peace while diplomatic efforts attempt to navigate complex geopolitical landscapes.",
-        "zh": "正當世界各地的人們遵守假日傳統時，東歐出現了一份脆弱的停火協議，為駐守在爭議邊界附近的部隊提供了短暫的喘息機會。儘管這種平靜十分不穩定，前線士兵仍保持高度警惕，在預期潛在升級的情況下維持著常態性的戰鬥戒備。教宗反思著這個季節的莊嚴，祈禱呼籲維護和平，同時外交努力正試圖穿梭於複雜的地緣政治格局之中。"
+        "en": "Global stability faces persistent threats as geopolitical conflicts and technological rivalries escalate simultaneously. Recent international developments reveal a complex landscape where leaders must confer on pressing matters of security and economic survival. From missile strikes in urban centers to looming trade wars over advanced semiconductor legislation, nations find themselves locked in a precarious cycle of retaliation. Furthermore, humanitarian appeals from religious leaders regarding vulnerable populations in conflict zones underscore the profound human cost of these political standoffs.",
+        "zh": "隨著地緣政治衝突與科技競爭同步升級，全球穩定面臨持續的威脅。近期國際發展揭示了一個複雜的局勢，領導人必須就安全與經濟生存的緊迫問題進行協商。從城市中心的飛彈攻擊到圍繞先進半導體立法的迫在眉睫貿易戰，各國發現自己陷入了脆弱的報復循環中。此外，宗教領袖針對衝突地區弱勢群體的呼籲，凸顯了這些政治僵局背後深重的人道代價。"
       },
       {
-        "en": "Simultaneously, economic disputes and trade negotiations continue to dominate international relations. Policymakers are poised to enact rigorous legislation curtailing the proliferation of advanced computing technologies, striving to secure domestic interests while engaging in prolonged trade discussions. These regulatory measures highlight how technological dominance has become a central arena for international competition, requiring nations to carefully balance strategic security with global commercial stability.",
-        "zh": "與此同時，經濟爭端與貿易談判持續主導著國際關係。決策者正準備頒布嚴格的立法，以限制先進運算技術的擴散，並在努力保障國內利益的同時進行長期貿易討論。這些監管措施突顯了技術主導權如何成為國際競爭的核心舞台，要求各國仔細平衡戰略安全與全球商業穩定。"
+        "en": "Economic protectionism has become a primary instrument of statecraft, yet it carries severe global ramifications. Policymakers who articulate protectionist policies often underestimate the widespread disruption such measures inflict on international supply chains and holiday travel alike. When severe winter storms paralyze regional transportation infrastructure while trade retaliations threaten macroeconomic stability, the compounding crises expose the systemic fragility of modern interconnected societies. Governments must therefore carefully balance national security interests with multilateral cooperation.",
+        "zh": "經濟保護主義已成為治國的主要工具，然而它卻帶來了嚴重的全球後果。明確表達保護主義政策的政策制定者，往往低估此類措施對國際供應鏈與假期旅行所造成的廣泛破壞。當嚴重的冬季風暴癱瘓區域交通基礎設施，同時貿易報復威脅總體經濟穩定時，疊加的危機暴露了現代互聯社會的系統性脆弱。因此，各國政府必須審慎平衡國家安全利益與多邊合作。"
       },
       {
-        "en": "Environmental disruptions also posed severe challenges, as severe winter storms inflicted widespread travel chaos and devastating floods across coastal regions. Transportation infrastructure buckled under the pressure of meteorological volatility, leaving countless travelers stranded during a peak period of movement. Concurrently, regional authorities are grappling with persistent resource deficits, urging neighboring jurisdictions to adopt cooperative strategies to manage dwindling water supplies effectively.",
-        "zh": "環境破壞也帶來了嚴峻的挑戰，嚴重的冬季風暴在沿海地區造成了廣泛的交通混亂與破壞性洪水。交通基礎設施在氣象多變的壓力下崩潰，導致無數旅客在流動高峰期受困。同時，地方當局正努力應對持續的資源赤字，敦促鄰近管轄區採取合作策略，以有效管理日益減少的水資源供應。"
+        "en": "Concurrently, the rapid evolution of artificial intelligence introduces novel ethical dilemmas that transcend traditional political borders. As the technological frontier expands, thought leaders increasingly caution against granting advanced digital systems legal personhood. Critics argue that such a paradigm shift would ultimately undermine human identity and moral responsibility. To prevent dystopian outcomes, society must vigorously debate the boundaries of machine autonomy and ensure that artificial intelligence remains strictly accountable to human governance rather than operating independently.",
+        "zh": "同時，人工智慧的快速演進引發了超越傳統政治邊界的嶄新倫理困境。隨著科技前沿不斷擴展，意見領袖日益警告切勿賦予先進數位系統法律人格。批評者主張，這種典範轉移最終將破壞人類身份認同與道德責任。為防止走向反烏托邦的結果，社會必須大力辯論機器自主的界限，並確保人工智慧嚴格對人類治理負責，而非獨立運作。"
       },
       {
-        "en": "Ultimately, the confluence of localized conflicts, technological rivalries, and climate-induced emergencies underscores the vulnerability of modern societies. Addressing these multifaceted challenges demands coordinated international cooperation and resilient infrastructure. As societies look toward the upcoming year, the imperative to reconcile moral values with pragmatic governance remains more pressing than ever.",
-        "zh": "歸根究底，地區衝突、技術競爭與氣候引發的緊急情況之交匯，突顯了現代社會的脆弱性。應對這些多面向的挑戰需要協調的國際合作與具韌性的基礎設施。當社會展望來年時，將道德價值與務實治理相協調的急迫性比以往任何時候都更加迫切。"
+        "en": "Ultimately, whether addressing physical warfare, economic fragmentation, or digital ethics, humanity confronts a pivotal juncture. The synthesis of traditional security concerns and modern technological challenges demands rigorous intellectual engagement. Scholars and policymakers alike must analyze these overlapping crises with profound caution, fostering collaborative frameworks that prioritize both human dignity and sustainable global progress over unilateral ambition.",
+        "zh": "歸根結底，無論是應對實體戰爭、經濟碎片化還是數位倫理，人類都面臨著關鍵的轉折點。傳統安全隱憂與現代科技挑戰的綜合體，需要嚴謹的知識投入。學者與政策制定者皆必須以極大的謹慎分析這些重疊的危機，推動優先考量人類尊嚴與永續全球進步而非單邊野心的協作框架。"
       }
     ],
     "questions": [
       {
         "id": "rc-1",
         "type": "主旨題 · Main Idea",
-        "question": "What is the primary focus of the passage?",
+        "question": "What is the primary theme of the passage?",
         "options": [
-          "A) The complete resolution of international conflicts and climate change.",
-          "B) The convergence of holiday traditions, geopolitical friction, and environmental crises.",
-          "C) The technological superiority of computing chips in modern warfare.",
-          "D) The economic growth driven by winter holiday tourism."
+          "A) The technological benefits of artificial intelligence in resolving trade disputes.",
+          "B) The interconnected challenges of geopolitical conflict, economic protectionism, and AI ethics.",
+          "C) The meteorological impact of winter storms on global aviation infrastructure.",
+          "D) The theological perspectives on modern humanitarian crises."
         ],
-        "answer": 1,
-        "explanation": "文章全面涵蓋了假日期間的東歐停火、科技與貿易法案、冬季風暴與水資源短缺等多元挑戰，B 選項準確捕捉了文章主旨。"
+        "answer": 2,
+        "explanation": "文章全面探討了地緣政治衝突、經濟貿易戰、冬季風暴對基礎設施的衝擊以及AI倫理等多元挑戰，B選項最能精確涵蓋全文主旨。"
       },
       {
         "id": "rc-2",
         "type": "細節題 · Detail",
-        "question": "According to the passage, what caused widespread travel disruption during the holiday season?",
+        "question": "According to the passage, why do faith leaders warn against granting legal personhood to artificial intelligence?",
         "options": [
-          "A) Strict international trade negotiations",
-          "B) Sudden military mobilization near front lines",
-          "C) Severe winter storms and coastal flooding",
-          "D) Proliferation of advanced computing chips"
+          "A) Because it would instantly trigger global economic chaos and trade wars.",
+          "B) Because it would undermine human identity and moral responsibility.",
+          "C) Because it would paralyze winter transportation and holiday travel.",
+          "D) Because it would restrict the export of advanced semiconductor chips."
         ],
         "answer": 2,
-        "explanation": "根據第三段所述，嚴重的冬季風暴與沿海洪水導致了交通混亂與受困情況，對應選項 C。"
+        "explanation": "根據第三段所述，反對賦予AI法律人格的原因在於這會削弱人類的身份認同與道德責任（would ultimately undermine human identity and moral responsibility）。"
       }
     ],
-    "wordCount": 242,
-    "audioUrl": "data/audio/2026-12-25.mp3"
+    "wordCount": 280,
+    "audioUrl": "data/audio/2026-12-26.mp3"
   },
   "writingWorkshop": {
     "patterns": [
       {
-        "name": "分詞構句表伴隨狀態",
-        "template": "..., [participial phrase indicating concurrent action], striving to ...",
-        "fromArticle": "Policymakers are poised to enact rigorous legislation curtailing the proliferation of advanced computing technologies, striving to secure domestic interests while engaging in prolonged trade discussions.",
-        "example": "Governments are implementing stricter environmental policies, striving to mitigate carbon emissions while sustaining industrial growth.",
-        "tip": "適用於寫作中段描述政策或行動伴隨的企圖或結果，增加句型複雜度。"
+        "name": "多重危機並陳句型",
+        "template": "When [Crisis A] while [Crisis B], the compounding crises expose the systemic fragility of [System].",
+        "fromArticle": "When severe winter storms paralyze regional transportation infrastructure while trade retaliations threaten macroeconomic stability, the compounding crises expose the systemic fragility of modern interconnected societies.",
+        "example": "When cyberattacks paralyze financial networks while supply chain disruptions threaten public safety, the compounding crises expose the systemic fragility of modern economies.",
+        "tip": "適合在托福或雅思寫作的引言或主體段落中，用來描述多重問題同時發生時對系統造成的致命打擊。"
       },
       {
-        "name": "主動詞分離與動名詞修飾",
-        "template": "[Subject] [verb phrase] ..., urging [object] to [infinitive verb] ...",
-        "fromArticle": "Concurrently, regional authorities are grappling with persistent resource deficits, urging neighboring jurisdictions to adopt cooperative strategies to manage dwindling water supplies effectively.",
-        "example": "Experts are warning about rising temperatures, urging global leaders to adopt sustainable practices to protect vulnerable ecosystems.",
-        "tip": "可用於圖表作文或議論文中提出呼籲與建議。"
+        "name": "權衡與抉擇句型",
+        "template": "Governments must therefore carefully balance [Factor A] with [Factor B] rather than prioritizing [Factor C].",
+        "fromArticle": "Governments must therefore carefully balance national security interests with multilateral cooperation rather than operating independently.",
+        "example": "Governments must therefore carefully balance technological innovation with regulatory ethics rather than pursuing unbridled commercial expansion.",
+        "tip": "適用於論說文（Argumentative Essay）的結論段，提出具建設性的政策平衡建議。"
       }
     ],
     "upgrades": [
       {
-        "basic": "stop / end",
-        "advanced": "curtail",
-        "note": "適用於寫作中表達「削減、限制」預算、技術或犯罪時。"
+        "basic": "talk about",
+        "advanced": "confer on",
+        "note": "表達正式的「開會協商、磋商重大議題」，展現學術口吻。"
       },
       {
-        "basic": "spreading / growth",
-        "advanced": "proliferation",
-        "note": "適用於表達核武、科技、假訊息或資訊的「快速擴散」。"
+        "basic": "say clearly",
+        "advanced": "articulate",
+        "note": "表達「清楚表達、明確闡述」政策或觀點。"
       },
       {
-        "basic": "shrinking / getting smaller",
-        "advanced": "dwindling",
-        "note": "適用於描述資源、資金或人口等「逐漸減少、枯竭」。"
+        "basic": "weakness",
+        "advanced": "vulnerability",
+        "note": "取代一般弱點，精準描述系統或族群面臨的「脆弱性」。"
       }
     ],
     "miniPrompt": {
-      "prompt": "請寫一句話，描述政府或組織在面對危機時必須採取行動。",
+      "prompt": "請寫一句話，說明政策制定者在推動新科技時必須考慮的隱憂。",
       "targetWords": [
-        "curtail",
-        "proliferation",
-        "dwindling"
+        "confer",
+        "articulate",
+        "vulnerability"
       ],
-      "sampleAnswer": "Authorities must curtail the proliferation of illegal weapons before dwindling resources worsen the regional crisis."
+      "sampleAnswer": "Policymakers must confer on emerging technological risks and articulate robust safeguards to protect societal vulnerability from unchecked machine autonomy."
     }
   },
   "words": [
     {
-      "id": "d20261225-1",
-      "en": "truce",
-      "phonetic": "/truːs/",
-      "pos": "n.",
-      "zh": "停火，休戰",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "truce",
-          "role": "核心字",
-          "meaning": "休戰"
-        }
-      ],
-      "memory": "字形像 true（真實的），代表雙方「真實」暫停戰爭。",
-      "synonyms": [
-        "ceasefire",
-        "armistice",
-        "suspension of hostilities"
-      ],
-      "example": "A temporary truce was declared to allow humanitarian aid to reach the besieged city.",
-      "exampleZh": "宣佈了一項臨時停火協議，以允許人道主義援助進入被圍困的城市。"
-    },
-    {
-      "id": "d20261225-2",
-      "en": "respite",
-      "phonetic": "/ˈrespɪt/",
-      "pos": "n.",
-      "zh": "暫緩，喘息機會",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "re-",
-          "role": "字首",
-          "meaning": "回、重來"
-        },
-        {
-          "part": "spite",
-          "role": "字根",
-          "meaning": "看、呼吸"
-        }
-      ],
-      "memory": "重新（re）深呼吸（spite）一口氣，得到短暫喘息。",
-      "synonyms": [
-        "break",
-        "interval",
-        "relief"
-      ],
-      "example": "The weekend provided a much-needed respite from the grueling work schedule.",
-      "exampleZh": "周末為繁重的工作日程提供了急需的喘息機會。"
-    },
-    {
-      "id": "d20261225-3",
-      "en": "vigilant",
-      "phonetic": "/ˈvɪdʒɪlənt/",
-      "pos": "adj.",
-      "zh": "高度警惕的，警戒的",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "vigil",
-          "role": "字根",
-          "meaning": "守夜、警醒"
-        },
-        {
-          "part": "-ant",
-          "role": "字尾",
-          "meaning": "...的"
-        },
-        {
-          "part": "vigilant",
-          "role": "核心字",
-          "meaning": "時刻保持清醒防範危險"
-        }
-      ],
-      "memory": "像夜間守衛（vigil）一樣保持警覺。",
-      "synonyms": [
-        "watchful",
-        "alert",
-        "attentive"
-      ],
-      "example": "Security personnel must remain vigilant against potential cyber threats.",
-      "exampleZh": "安保人員必須對潛在的網路威脅保持高度警惕。"
-    },
-    {
-      "id": "d20261225-4",
-      "en": "curtail",
-      "phonetic": "/kɜːrˈteɪl/",
+      "id": "d20261226-1",
+      "en": "confer",
+      "phonetic": "/kənˈfɜːr/",
       "pos": "v.",
-      "zh": "限制，削減",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "curt",
-          "role": "字根",
-          "meaning": "短"
-        },
-        {
-          "part": "tail",
-          "role": "字根",
-          "meaning": "切"
-        },
-        {
-          "part": "curtail",
-          "role": "核心字",
-          "meaning": "剪短、縮減"
-        }
-      ],
-      "memory": "把尾巴（tail）剪短（curt），即為「縮減、限制」。",
-      "synonyms": [
-        "reduce",
-        "restrict",
-        "limit"
-      ],
-      "example": "New regulations were introduced to curtail carbon emissions effectively.",
-      "exampleZh": "引入了新的法規以有效限制碳排放。"
-    },
-    {
-      "id": "d20261225-5",
-      "en": "proliferation",
-      "phonetic": "/prəˌlɪfəˈreɪʃn/",
-      "pos": "n.",
-      "zh": "激增，擴散",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "proli-",
-          "role": "字根",
-          "meaning": "多、後代"
-        },
-        {
-          "part": "fer",
-          "role": "字根",
-          "meaning": "帶來"
-        },
-        {
-          "part": "-ation",
-          "role": "字尾",
-          "meaning": "名詞字尾"
-        }
-      ],
-      "memory": "像繁衍後代一樣不斷增多、擴散。",
-      "synonyms": [
-        "rapid increase",
-        "expansion",
-        "multiplication"
-      ],
-      "example": "Governments are concerned about the rapid proliferation of fake news online.",
-      "exampleZh": "各國政府對網路上假新聞的快速蔓延感到擔憂。"
-    },
-    {
-      "id": "d20261225-6",
-      "en": "volatility",
-      "phonetic": "/ˌvɒləˈtɪləti/",
-      "pos": "n.",
-      "zh": "波動性，反覆無常",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "C1",
-      "breakdown": [
-        {
-          "part": "volat-",
-          "role": "字根",
-          "meaning": "飛翔、易揮發"
-        },
-        {
-          "part": "-ility",
-          "role": "字尾",
-          "meaning": "性質名詞"
-        }
-      ],
-      "memory": "像化學物質容易揮發一樣，指局勢或市場變化莫測。",
-      "synonyms": [
-        "instability",
-        "fluctuation",
-        "unpredictability"
-      ],
-      "example": "Economic volatility has made investors extremely cautious.",
-      "exampleZh": "經濟波動性已使投資者變得極為謹慎。"
-    },
-    {
-      "id": "d20261225-7",
-      "en": "dwindling",
-      "phonetic": "/ˈdwɪndlɪŋ/",
-      "pos": "adj.",
-      "zh": "逐漸減少的，枯竭中的",
-      "exam": [
-        "TOEFL",
-        "IELTS"
-      ],
-      "level": "B2",
-      "breakdown": [
-        {
-          "part": "dwindle",
-          "role": "字根",
-          "meaning": "變小、萎縮"
-        },
-        {
-          "part": "-ing",
-          "role": "字尾",
-          "meaning": "形容詞化"
-        }
-      ],
-      "memory": "像水滴（drip）一樣一點點乾涸減少。",
-      "synonyms": [
-        "diminishing",
-        "shrinking",
-        "declining"
-      ],
-      "example": "Conservationists are trying to protect wildlife habitats against dwindling resources.",
-      "exampleZh": "保育人士正試圖保護野生動物棲息地以對抗日益減少的資源。"
-    },
-    {
-      "id": "d20261225-8",
-      "en": "confluence",
-      "phonetic": "/ˈkɒnfluəns/",
-      "pos": "n.",
-      "zh": "匯聚，交匯處",
+      "zh": "商討、協商、授予",
       "exam": [
         "TOEFL",
         "IELTS"
@@ -352,31 +118,127 @@
           "meaning": "共同"
         },
         {
-          "part": "flu",
+          "part": "fer",
           "role": "字根",
-          "meaning": "流"
+          "meaning": "攜帶、帶來"
+        }
+      ],
+      "memory": "大家「共同帶來」意見來開會商討。",
+      "synonyms": [
+        "consult",
+        "negotiate",
+        "deliberate"
+      ],
+      "example": "Leaders must confer on pressing matters of security and economic survival.",
+      "exampleZh": "領導人必須就安全與經濟生存的緊迫問題進行協商。"
+    },
+    {
+      "id": "d20261226-2",
+      "en": "articulate",
+      "phonetic": "/ɑːrˈtɪkjuleɪt/",
+      "pos": "v./adj.",
+      "zh": "明確表達、善于表達的",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "articul-",
+          "role": "字根",
+          "meaning": "關節、清晰連接"
         },
         {
-          "part": "-ence",
+          "part": "-ate",
+          "role": "字尾",
+          "meaning": "動詞字尾"
+        }
+      ],
+      "memory": "像骨骼關節一樣清晰分明地「表達清楚」。",
+      "synonyms": [
+        "express",
+        "formulate",
+        "voice"
+      ],
+      "example": "Policymakers who articulate protectionist policies often underestimate global disruption.",
+      "exampleZh": "明確表達保護主義政策的政策制定者，往往低估了全球混亂。"
+    },
+    {
+      "id": "d20261226-3",
+      "en": "vulnerability",
+      "phonetic": "/ˌvʌlnərəˈbɪləti/",
+      "pos": "n.",
+      "zh": "脆弱性、易受傷性",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "vulner-",
+          "role": "字根",
+          "meaning": "受傷"
+        },
+        {
+          "part": "-ability",
+          "role": "字尾",
+          "meaning": "名詞字尾，表性質"
+        }
+      ],
+      "memory": "容易（vulner）受傷的特質就是脆弱性。",
+      "synonyms": [
+        "susceptibility",
+        "weakness",
+        "fragility"
+      ],
+      "example": "Humanitarian appeals regarding vulnerable populations highlight profound human costs.",
+      "exampleZh": "針對弱勢群體的人道呼籲突顯了深重的人道代價。"
+    },
+    {
+      "id": "d20261226-4",
+      "en": "retaliation",
+      "phonetic": "/rɪˌtæliˈeɪʃn/",
+      "pos": "n.",
+      "zh": "報復、反擊",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "re-",
+          "role": "字首",
+          "meaning": "回"
+        },
+        {
+          "part": "tali",
+          "role": "字根",
+          "meaning": "像、報復"
+        },
+        {
+          "part": "-ation",
           "role": "字尾",
           "meaning": "名詞字尾"
         }
       ],
-      "memory": "河流共同（con）流向（flu）同一個地方，即「匯流」。",
+      "memory": "以牙還牙的「報復」行動。",
       "synonyms": [
-        "convergence",
-        "junction",
-        "union"
+        "reprisal",
+        "revenge",
+        "counterattack"
       ],
-      "example": "The confluence of economic crises and climate change poses severe threats to global stability.",
-      "exampleZh": "經濟危機與氣候變遷的交匯對全球穩定構成了嚴峻威脅。"
+      "example": "Nations find themselves locked in a precarious cycle of retaliation.",
+      "exampleZh": "各國發現自己陷入了脆弱的報復循環中。"
     },
     {
-      "id": "d20261225-9",
-      "en": "imperative",
-      "phonetic": "/ɪmˈperətɪv/",
-      "pos": "n./adj.",
-      "zh": "必要的事，極重要的",
+      "id": "d20261226-5",
+      "en": "ramification",
+      "phonetic": "/ˌræmɪfɪˈkeɪʃn/",
+      "pos": "n.",
+      "zh": "後果、衍生影響、分支",
       "exam": [
         "TOEFL",
         "IELTS"
@@ -384,31 +246,63 @@
       "level": "C1",
       "breakdown": [
         {
-          "part": "imper-",
+          "part": "rami-",
           "role": "字根",
-          "meaning": "命令"
+          "meaning": "樹枝"
         },
         {
-          "part": "-ative",
+          "part": "-fication",
           "role": "字尾",
-          "meaning": "形容詞字尾"
+          "meaning": "化、結果"
         }
       ],
-      "memory": "皇帝下達的命令（imperative）是絕對不可違抗的、極重要的。",
+      "memory": "像樹枝一樣不斷向外延伸出的「後果」。",
       "synonyms": [
-        "crucial",
-        "vital",
-        "essential"
+        "consequence",
+        "aftermath",
+        "implication"
       ],
-      "example": "It is an environmental imperative to reduce greenhouse gas emissions immediately.",
-      "exampleZh": "立即減少溫室氣體排放是一項刻不容緩的環境要務。"
+      "example": "Economic protectionism carries severe global ramifications.",
+      "exampleZh": "經濟保護主義帶來了嚴重的全球後果。"
     },
     {
-      "id": "d20261225-10",
-      "en": "constant combat alert",
-      "phonetic": "/ˈkɒnstənt ˈkɒmbæt əˈlɜːt/",
-      "pos": "phr.",
-      "zh": "常態戰鬥戒備",
+      "id": "d20261226-6",
+      "en": "fragility",
+      "phonetic": "/fræˈdʒɪləti/",
+      "pos": "n.",
+      "zh": "脆弱、易碎性",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "B2",
+      "breakdown": [
+        {
+          "part": "frag-",
+          "role": "字根",
+          "meaning": "破碎"
+        },
+        {
+          "part": "-ility",
+          "role": "字尾",
+          "meaning": "名詞字尾"
+        }
+      ],
+      "memory": "容易碎掉的性質就是脆弱。",
+      "synonyms": [
+        "brittleness",
+        "vulnerability",
+        "weakness"
+      ],
+      "example": "The compounding crises expose the systemic fragility of modern societies.",
+      "exampleZh": "疊加的危機暴露了現代社會的系統性脆弱。"
+    },
+    {
+      "id": "d20261226-7",
+      "en": "transcend",
+      "phonetic": "/trænˈsend/",
+      "pos": "v.",
+      "zh": "超越、超出",
       "exam": [
         "TOEFL",
         "IELTS"
@@ -416,30 +310,31 @@
       "level": "C1",
       "breakdown": [
         {
-          "part": "constant",
-          "role": "核心字",
-          "meaning": "持續的"
+          "part": "trans-",
+          "role": "字首",
+          "meaning": "跨越、越過"
         },
         {
-          "part": "combat alert",
-          "role": "核心字",
-          "meaning": "戰鬥警戒"
+          "part": "scend",
+          "role": "字根",
+          "meaning": "爬、上升"
         }
       ],
-      "memory": "隨時保持防備敵人攻擊的狀態。",
+      "memory": "跨過去並向上爬，即是「超越」。",
       "synonyms": [
-        "high military readiness",
-        "perpetual combat preparedness"
+        "surpass",
+        "exceed",
+        "rise above"
       ],
-      "example": "Troops near the front line remain on constant combat alert despite the temporary truce.",
-      "exampleZh": "儘管有臨時停火協議，前線附近的部隊仍保持常態戰鬥戒備。"
+      "example": "Artificial intelligence introduces novel ethical dilemmas that transcend traditional borders.",
+      "exampleZh": "人工智慧引發了超越傳統邊界的嶄新倫理困境。"
     },
     {
-      "id": "d20261225-11",
-      "en": "resource deficit",
-      "phonetic": "/rɪˈsɔːrs ˈdefɪsɪt/",
-      "pos": "phr.",
-      "zh": "資源赤字，資源短缺",
+      "id": "d20261226-8",
+      "en": "undermine",
+      "phonetic": "/ˌʌndərˈmaɪn/",
+      "pos": "v.",
+      "zh": "逐漸削弱、暗中破壞",
       "exam": [
         "TOEFL",
         "IELTS"
@@ -447,76 +342,174 @@
       "level": "B2",
       "breakdown": [
         {
-          "part": "resource",
-          "role": "核心字",
-          "meaning": "資源"
+          "part": "under-",
+          "role": "字首",
+          "meaning": "在...下方"
         },
         {
-          "part": "deficit",
-          "role": "核心字",
-          "meaning": "赤字、不足"
+          "part": "mine",
+          "role": "字根",
+          "meaning": "挖礦、地基"
         }
       ],
-      "memory": "資源（resource）出現負債（deficit）。",
+      "memory": "在建築物底下「挖地道」，藉此削弱其結構。",
       "synonyms": [
-        "resource shortage",
-        "supply deficit"
+        "sabotage",
+        "weaken",
+        "compromise"
       ],
-      "example": "Regional authorities are struggling to manage persistent resource deficits across river basins.",
-      "exampleZh": "地方當局正努力應對流域內持續的資源赤字。"
+      "example": "Critics argue that such a paradigm shift would ultimately undermine human identity.",
+      "exampleZh": "批評者主張，這種典範轉移最終將破壞人類身份認同。"
     },
     {
-      "id": "d20261225-12",
-      "en": "travel chaos",
-      "phonetic": "/ˈtrævl ˈkeɪɒs/",
-      "pos": "phr.",
-      "zh": "交通混亂",
+      "id": "d20261226-9",
+      "en": "autonomy",
+      "phonetic": "/ɔːˈtɑːnəmi/",
+      "pos": "n.",
+      "zh": "自主、自治",
       "exam": [
         "TOEFL",
         "IELTS"
       ],
-      "level": "B2",
+      "level": "C1",
       "breakdown": [
         {
-          "part": "travel",
-          "role": "核心字",
-          "meaning": "旅遊、交通"
+          "part": "auto-",
+          "role": "字首",
+          "meaning": "自己"
         },
         {
-          "part": "chaos",
-          "role": "核心字",
-          "meaning": "混亂"
+          "part": "nomy",
+          "role": "字根",
+          "meaning": "規則、管理"
         }
       ],
-      "memory": "假期出行時因風暴造成的混亂場面。",
+      "memory": "自己管理自己，就是「自主權」。",
       "synonyms": [
-        "transportation disruption",
-        "travel gridlock"
+        "independence",
+        "self-governance",
+        "freedom"
       ],
-      "example": "Severe winter storms triggered widespread travel chaos during the holiday season.",
-      "exampleZh": "嚴重的冬季風暴在假期期間引發了廣泛的交通混亂。"
+      "example": "Society must debate the boundaries of machine autonomy.",
+      "exampleZh": "社會必須辯論機器自主的界限。"
+    },
+    {
+      "id": "d20261226-10",
+      "en": "synthesis",
+      "phonetic": "/ˈsɪnθəsɪs/",
+      "pos": "n.",
+      "zh": "綜合、合成",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "syn-",
+          "role": "字首",
+          "meaning": "共同"
+        },
+        {
+          "part": "thesis",
+          "role": "字根",
+          "meaning": "論點、放置"
+        }
+      ],
+      "memory": "把多個論點放在一起進行「綜合」。",
+      "synonyms": [
+        "integration",
+        "combination",
+        "fusion"
+      ],
+      "example": "The synthesis of traditional security concerns and technological challenges demands rigorous engagement.",
+      "exampleZh": "傳統安全隱憂與科技挑戰的綜合體，需要嚴謹的投入。"
+    },
+    {
+      "id": "d20261226-11",
+      "en": "multilateral",
+      "phonetic": "/ˌmʌltiˈlætərəl/",
+      "pos": "adj.",
+      "zh": "多邊的",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "multi-",
+          "role": "字首",
+          "meaning": "多"
+        },
+        {
+          "part": "lateral",
+          "role": "字根",
+          "meaning": "邊、側"
+        }
+      ],
+      "memory": "有多個側邊參與的協議，即「多邊的」。",
+      "synonyms": [
+        "collaborative",
+        "joint",
+        "collective"
+      ],
+      "example": "Governments must balance national security with multilateral cooperation.",
+      "exampleZh": "各國政府必須平衡國家安全與多邊合作。"
+    },
+    {
+      "id": "d20261226-12",
+      "en": "paradigm shift",
+      "phonetic": "/ˈpærədaɪm ʃɪft/",
+      "pos": "n. phr.",
+      "zh": "典範轉移、思維重大改變",
+      "exam": [
+        "TOEFL",
+        "IELTS"
+      ],
+      "level": "C1",
+      "breakdown": [
+        {
+          "part": "paradigm",
+          "role": "核心字",
+          "meaning": "典範、模范"
+        },
+        {
+          "part": "shift",
+          "role": "核心字",
+          "meaning": "轉變"
+        }
+      ],
+      "memory": "整個社會運作模範發生根本性的「轉移」。",
+      "synonyms": [
+        "conceptual breakthrough",
+        "fundamental change",
+        "transformation"
+      ],
+      "example": "Critics argue that such a paradigm shift would undermine human responsibility.",
+      "exampleZh": "批評者主張，這種典範轉移會削弱人類責任。"
     }
   ],
   "sources": [
     {
       "name": "BBC News",
-      "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
-      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss"
+      "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss"
     },
     {
       "name": "BBC News",
-      "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
-      "url": "https://www.bbc.co.uk/news/articles/cmd77n2q87qno?at_medium=RSS&at_campaign=rss"
+      "title": "China warns of global economic chaos over US chip law",
+      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
     },
     {
       "name": "BBC News",
-      "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
-      "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss"
+      "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss"
     },
     {
       "name": "BBC News",
-      "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
-      "url": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss"
+      "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+      "url": "https://www.bbc.co.uk/news/articles/crp331wp7gnlo?at_medium=RSS&at_campaign=rss"
     }
   ],
   "factCheck": {
@@ -524,8 +517,8 @@
     "targetWordsMatched": 10,
     "targetWordsTotal": 12,
     "missingWords": [
-      "curtail",
-      "resource deficit"
+      "vulnerability",
+      "ramification"
     ],
     "ungroundedNumbersFound": []
   }
